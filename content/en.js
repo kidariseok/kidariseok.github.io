@@ -81,6 +81,7 @@ SITE.en = {
       cardsHead: "Featured projects", cardsSub: "Projects with a full record of where they got stuck and how I worked through it",
       labels: {why: "WHY", meai: "ME vs AI", stuck: "STUCK → FIX", me: "Me:", ai: "AI:", go: "Read the full record"},
       cards: {
+        "cafe-menubook-redesign": {meta: "DEC · Web UI/UX · Handed off", what: "Reverse-engineered and redesigned a local specialty cafe's QR menu, then delivered an AI-ready handoff pack adopted in live stores.", why: "I wanted to close the gap between the cafe's calm space and its QR menu - and verify compatibility in an isolated sandbox without touching live ops.", me: "read-only guardrails · IA & glass ticket design · AI handoff strategy", ai: "public analysis · Figma/React prototype · sandbox verification", stuck: "11 EventSource listeners stalled in sandbox testing, and the owner added a new staff login hub mid-proposal", fix: "switched to a single Firebase SDK connection and pivoted to a 1-page brief + AI-ready design pack"},
         swirld: {meta: "NOV · iOS · Web app", what: "A multi-currency budget app planned for exchange students and released on the App Store.", why: "I wanted to track spending across currencies at the exact rates I exchanged at.", me: "problem definition · money storage rules · release QA", ai: "app implementation", stuck: "Today's rate distorts the won cost of 300 spent from 3,000 koruna", fix: "stored integer units and each batch's won cost from the first schema"}
       },
       listHead: "Other experiments", listSub: "Detailed records are being added one by one",
@@ -109,6 +110,8 @@ SITE.en = {
       },
       logHead: "Build log", logSub: "New experiments and key milestones, logged by date",
       log: [
+        {d: "2026-12-02", t: "Specialty Cafe QR Menu", p: "Delivered 1-page brief and AI-ready design pack; owner confirmed live store adoption"},
+        {d: "2026-11-29", t: "Specialty Cafe QR Menu", p: "Read-only public analysis, IA/UI redesign and sandbox-verified prototype"},
         {d: "2026-11-22", t: "Shared knowledge vault", p: "Organized records so every AI session reads from the same memory"},
         {d: "2026-11-19", t: "Who Was I to You This Year", p: "Deployed to production (official launch 3 Dec)"},
         {d: "2026-11-18", t: "SWIRLD", p: "Released on the App Store"},
@@ -258,6 +261,70 @@ SITE.en = {
     }
   },
   activities: {
+    "cafe-menubook-redesign": {
+      "title": "Specialty Cafe QR Menu Redesign",
+      "org": "Side project · Web UI/UX",
+      "summary": "Reverse-engineered and redesigned a local specialty cafe's QR menu in an isolated sandbox, delivering a security check and AI-ready handoff pack adopted in live stores.",
+      "short": "Redesigned a specialty cafe's QR menu in a sandbox and delivered an AI-ready handoff pack adopted in live stores",
+      "panel": {"role":"Problem definition · analysis guardrails · UI/UX decisions · final handoff (AI agents wrote the code)","where":"Local specialty cafe (anonymized)","scale":"Figma · React · Vite · Firebase","result":"Proposed tone applied to the live store menu · AI handoff pack delivered (2 Dec 2026)","key":"Live adoption"},
+      "brief": {
+        "headline": "Audited and redesigned a local specialty cafe's QR menu in an isolated sandbox, then delivered an AI-ready handoff pack adopted in live stores.",
+        "metrics": [
+          {"k": "RESULT", "v": "Applied in Live Stores", "sub": "Proposed tone applied to the live store menu · AI handoff pack delivered (2 Dec 2026)", "hi": true}
+        ],
+        "didLabel": "WHAT I BUILT & FIXED",
+        "did": [
+          {"k": "Public Audit", "v": "Flagged plaintext PINs, open DB reads and an EN quiz crash separately from the UI pitch"},
+          {"k": "UI & IA Rev", "v": "17 flat tabs → code-prefix 4 groups, sticky acidity bar, auto taste scoring and glass ticket"},
+          {"k": "Sandbox Fix", "v": "Reproduced HTTP/1.1 stall (11 streams) in an isolated test DB + admin mirror; swapped to Firebase SDK"},
+          {"k": "AI Handoff", "v": "Seeing the owner drive updates directly, delivered a 1-page PDF, screen specs & README-FOR-AI"}
+        ],
+        "lessonLabel": "KEY LESSON",
+        "lesson": "An owner who knows their store and workflow best naturally prefers improving their own system over outsourcing a full replacement. Going forward, I will keep prototypes private when pitching paid freelance work, and pair an open prototype with practical handoff files whenever building out of goodwill.",
+        "stepsLabel": "PROJECT STORYLINE (6 STEPS)",
+        "steps": [
+          {"n": "01", "t": "First Visit", "d": "Spotted UI tone & navigation gaps"},
+          {"n": "02", "t": "Redesign", "d": "Public audit · IA/UI rev · sandbox"},
+          {"n": "03", "t": "1st Proposal", "d": "Sent security check & Before/After"},
+          {"n": "04", "t": "Owner Upgrade", "d": "Owner rolled out staff login hub"},
+          {"n": "05", "t": "AI Handoff", "d": "Diff check · 1-page PDF · design pack"},
+          {"n": "06", "t": "Live Adoption", "d": "Proposed tone applied in live stores", "hi": true}
+        ]
+      },
+      "body": [
+        {"lead":"Specialty Cafe QR Menu · From a guest's friction to sandbox verification and live store adoption"},
+        {"p":"After visiting a local specialty coffee shop, I noticed a sharp gap between its calm physical space and its QR menu web app, and built an unsolicited improvement proposal. Working strictly inside an <b>isolated sandbox separated from live operations</b>, I led the entire flow from read-only public analysis to an IA/UI redesign, a DB-compatible prototype, sandbox integration testing, and a one-page handoff brief with an AI-ready design reference pack. Brand names, branch names and identifying details have been anonymized."},
+        {"facts":["Applied in live stores","IA & hierarchy revision","Isolated sandbox testing","AI-ready handoff pack · anonymized"]},
+        {"k":"01 · Why","toc":"Why","h":"The digital first impression clashed with the space itself."},
+        {"p":"At the flagship branch, guests seated upstairs used the QR menu to compose an order sheet before walking down to the counter, making the web app almost everyone's first digital touchpoint. Yet the screen looked like an emoji-heavy generic template - a guest at the next table even remarked it looked AI-generated. Walking through the ordering flow surfaced four concrete gaps."},
+        {"boxes":["The cafe's signature identity - every drink brewed as hand drip - was invisible on the menu screen.","Acidity dots on bean cards (●○○○○) had no inline legend, leaving first-time guests guessing.","17 flat categories sat in one row, forcing non-coffee or dessert guests to swipe past every origin.","Beans used list cards while desserts and sets switched to 3D flip tiles, breaking interaction consistency."]},
+        {"k":"02 · Public analysis","toc":"Public analysis","h":"I drew strict read-only guardrails before inspecting anything."},
+        {"p":"Rather than stopping at static mockups, I wanted to verify whether <b>replacing only the guest UI could keep the existing database, staff admin and bean-inventory app intact</b>. Before touching a single file, I locked down a zero-impact rule and inspected only public screens and read-only data visible to any customer."},
+        {"checks":["Stopped right before waitlist submission and final order creation to avoid writing to live tables","Never accessed staff admin views or ran write tests using plaintext PINs found in the page source","Never opened customer personal data such as waitlist names or phone numbers"]},
+        {"p":"The analysis uncovered urgent operational risks separate from UI polish: two staff PINs sat in plaintext inside the public HTML, and the database could be queried without authentication. I also found a crash where switching to English and opening the taste quiz produced a blank white screen due to an undefined variable, alongside untranslated strings and missing option names in order logs."},
+        {"note":"<b>Proposal principle · Separate security from the pitch</b><br>· Security findings and functional bugs were placed up front so the shop could protect operations regardless of whether it adopted the redesign.<br>· No actual PINs or exploit steps were printed - only root causes and recommended fixes."},
+        {"k":"03 · Redesign & prototype","toc":"Redesign","h":"I translated the night atmosphere into a structured, testable UI."},
+        {"p":"Drawing from the cafe's evening exterior and physical bean cards, I stripped out filled buttons and emojis in favor of 1px hairline buttons, frosted glass sheets and restrained serif/mono typography. After building the design system in Figma, I delegated a working React + Vite prototype backed by the same data schema."},
+        {"cmp":[{"n":"BEFORE","t":"17 flat tabs · 3D flip tiles · manual quiz","d":"Emoji-heavy template, mixed card patterns, blank-screen crash in English quiz, stale manual bean lists"},{"n":"AFTER","t":"4 top groups · unified sheets · auto-scoring","d":"HAND DRIP, SET, DRINK, DESSERT + INDEX drawer, sticky hand-drip & acidity bar, cutout dessert tiles, live-menu taste scoring and a saveable glass order ticket"}]},
+        {"cards":[{"n":"01","t":"Code-prefix grouping","d":"Grouped menus by item-code prefix instead of display category names so branch-specific menus (61, 52 and 56 items) never dropped out."},{"n":"02","t":"Automated taste scoring","d":"Replaced hardcoded bean IDs with live scoring based on acidity, tasting notes and processing so seasonal swaps and sold-out items update automatically."},{"n":"03","t":"Zero Korean leaks · glass ticket","d":"Fixed the English quiz crash with automated leak checks, and turned the final order screen into a high-contrast glass ticket highlighting the seat."}]},
+        {"k":"04 · Blocker & sandbox test","toc":"Sandbox test","h":"An isolated sandbox exposed a real-time connection bottleneck."},
+        {"p":"To prove compatibility without touching production, I built a dedicated <b>sandbox environment (a personal test Firebase database + a sanitized local mirror of the staff admin)</b> using dummy records. I verified waitlist entry, staff call-in alerts, order totals and sold-out sync end to end in local browsers."},
+        {"boxes":["The first live adapter opened 11 separate EventSource streams, hitting the HTTP/1.1 browser cap (~6 connections) and stalling reads and writes.","Because guest and admin screens lived in one file, blindly replacing the site risked locking staff out of management tools."]},
+        {"cmp":[{"n":"STUCK","t":"11 parallel EventSource streams","d":"Only 6 of 11 listeners received data in sandbox testing while remaining requests timed out"},{"n":"FIX","t":"Single Firebase SDK connection","d":"Swapped the data adapter internals to the Firebase SDK (1 connection per tab) and verified end-to-end sync compatibility"}]},
+        {"k":"05 · Iteration & final handoff","toc":"Final handoff","h":"Instead of overwriting their site, I pivoted to an AI-ready handoff pack."},
+        {"flow":["29 Nov Analysis & prototype","30 Nov 1st proposal & sandbox","1 Dec Owner auth upgrade","2 Dec 1-page brief & design pack","Applied in live stores"]},
+        {"p":"After delivering the first proposal on 30 Nov, a follow-up check on 2 Dec showed that <b>the owner had already rolled out a hub-based individual staff login connecting six internal store apps</b>. Because the owner was actively improving the live codebase, replacing it with my standalone build would have broken their new login and admin workflows."},
+        {"p":"After drafting a scope decision sheet, I pivoted to a <b>one-page handoff PDF</b> paired with an <b>AI-ready design reference pack</b> - structured so the owner could drop the folder into their own AI coding tool and migrate only the guest UI screen by screen without touching auth, admin views or database paths."},
+        {"cards":[{"n":"CHECK","t":"Diff review & 2 security wrap-ups","d":"Reviewed the new hub login rollout and flagged two remaining wrap-ups: removing legacy plaintext PIN fallbacks and verifying Firebase DB Rules."},{"n":"PACK","t":"4-part design reference pack","d":"Bundled target Figma captures, CSS design tokens, cutout assets and HANDOFF notes, a sandbox-only reference app, and a safety guide written for AI tools (README-FOR-AI)."},{"n":"PROMPT","t":"Copy-paste safety prompt","d":"Included a ready-to-use prompt enforcing no full-file overwrites, preserving auth and DB paths, migrating one screen at a time and re-checking admin access."}]},
+        {"q":"“We reworked the menu book across all three branches in the tone you proposed. I read through the proposal carefully and added store points to your account as a thank-you.” - Owner's reply after final handoff"},
+        {"k":"06 · How I worked with AI","toc":"AI split","h":"I owned the safety boundaries, design calls and handoff strategy."},
+        {"roles":{"tl":"AI agents","ml":"MY CONTRIBUTION","team":["Static analysis of public web code and DB paths (Aside)","Figma components, React + Vite prototype and automated verification scripts (Claude Code)","Dessert cutouts, sandbox flow captures and PDF layout builds (Claude Code · ChatGPT)"],"mine":["Spotting on-site friction and defining the 4-group layout, acidity legend and glass ticket","Enforcing isolated sandbox guardrails and read-only public analysis","Re-checking post-proposal updates and pivoting from replacement to an AI-ready handoff pack","Reviewing the one-page brief copy, diagrams and copy-paste safety prompt for the owner"]}},
+        {"p":"I did not write the implementation code myself. Instead, I kept tight sandbox guardrails so agents never touched live store data, verified real bottlenecks in isolation, and reshaped the final deliverable once the owner's own workflow became clear."},
+        {"k":"07 · Looking back","toc":"Looking back","h":"I learned to match prototype sharing and handoff to the goal of an external proposal."},
+        {"p":"At first, I assumed shipping a drop-in replacement app was the best outcome. Seeing the owner build their own staff login hub right after the first proposal showed me that someone who knows their store and workflow best naturally prefers driving improvements themselves over handing them to an outsider."},
+        {"p":"Pivoting from a full overwrite to an AI-ready reference folder and a one-page brief removed adoption friction and led to live store adoption. From this, I set a clear rule for future external proposals: <b>keep prototypes private when pitching paid freelance work</b>, and <b>pair an open prototype with practical files that feed straight into live work whenever building out of goodwill</b>."}
+      ]
+    },
     "swirld": {
       "title": "SWIRLD",
       "org": "Side project · iOS app",

@@ -49,7 +49,8 @@ const PROJ_KEYS = ["name", "type", "what", "role", "roleLabel", "tools", "team",
 // 핵심 요약: 문제(problem) 또는 목적(goal) · 핵심 판단(decision) · 결과(result, resultLabel, key) · 측정 범위나 한계(note)
 const GLANCE_KEYS = ["problem", "goal", "decision", "decisionLabel", "result", "resultLabel", "key", "note"];
 const CARD_KEYS = ["what", "role", "roleLabel", "result", "resultLabel"];
-const ACT_KEYS = ["title", "org", "summary", "short", "card", "panel", "proj", "glance", "vid", "deck", "photosTitle", "body"];
+const ACT_KEYS = ["title", "org", "summary", "short", "card", "panel", "proj", "glance", "brief", "vid", "deck", "photosTitle", "body"];
+const BRIEF_KEYS = ["headline", "metrics", "didLabel", "did", "lessonLabel", "lesson", "stepsLabel", "steps"];
 const COMMON_ACT_KEYS = ["id", "start", "end", "dates", "noDate", "category", "notion", "video"];
 
 /* ---------- 파일 읽기 ---------- */
@@ -149,12 +150,19 @@ for (const a of C.activities) {
       if (t.card.role && t.card.role.length > LIMITS.cardRole[lg]) W(`${at}.card.role: ${t.card.role.length}자 (권장 ${LIMITS.cardRole[lg]}자 이하)`);
       if (t.card.result && t.card.result.length > LIMITS.cardResult[lg]) W(`${at}.card.result: ${t.card.result.length}자 (권장 ${LIMITS.cardResult[lg]}자 이하)`);
     }
+    if (t.brief) {
+      Object.keys(t.brief).forEach((key) => { if (!BRIEF_KEYS.includes(key)) W(`${at}.brief: 알 수 없는 키 "${key}"`); });
+      if (!t.brief.headline) E(`${at}.brief: headline 이 없습니다`);
+      if (!Array.isArray(t.brief.did) || !t.brief.did.length) E(`${at}.brief: did(구현 · 해결 사항) 목록이 필요합니다`);
+      if (!t.brief.lesson) W(`${at}.brief: lesson(얻은 교훈)이 비어 있습니다`);
+      if (!Array.isArray(t.brief.steps) || !t.brief.steps.length) W(`${at}.brief: steps(스토리라인) 목록이 비어 있습니다`);
+    }
     checkBody(at, t.body || []);
     scanTbd(at, t);
   }
   if (k && e) {
     // 한국어 · 영어 구조 비교
-    for (const key of ["org", "short", "card", "panel", "proj", "glance", "vid", "deck", "photosTitle"]) {
+    for (const key of ["org", "short", "card", "panel", "proj", "glance", "brief", "vid", "deck", "photosTitle"]) {
       if (!!k[key] !== !!e[key]) W(`${a.id}: "${key}" 가 ${k[key] ? "ko.js 에만" : "en.js 에만"} 있습니다 (두 언어 파일은 같은 모양으로 유지)`);
     }
     for (const key of ["panel", "proj", "glance", "card", "vid"]) {
@@ -307,6 +315,14 @@ for (const [id, p] of Object.entries(C.photos || {})) {
   if (!ids.includes(id)) { E(`${at}: 해당하는 활동이 없습니다`); continue; }
   const need = (name, what) => { usedImages.add(name); if (!exists(img(name))) E(`${at}: ${what} ${img(name)} 파일이 없습니다`); };
   if (p.cover) need(p.cover, "cover");
+  if (p.board) {
+    if (typeof p.board === "string") need(p.board, "board");
+    else if (typeof p.board === "object") {
+      if (!p.board.ko || !p.board.en) W(`${at}.board: ko 와 en 보드 이미지를 모두 지정합니다`);
+      if (p.board.ko) need(p.board.ko, "board.ko");
+      if (p.board.en) need(p.board.en, "board.en");
+    }
+  }
   (p.shots || []).forEach((s) => need(s, "shots"));
   if (p.shots && new Set(p.shots).size !== p.shots.length) W(`${at}: shots 에 같은 사진이 두 번 들어 있습니다`);
   if (p.shots && p.shots.length > LIMITS.shotsMax) W(`${at}: shots ${p.shots.length}장 (권장 ${LIMITS.shotsMax}장 이하)`);

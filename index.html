@@ -572,6 +572,78 @@
 
   /* ---- 상세 페이지 ---- */
   .detail{padding-block:40px 90px}
+  .detail.is-brief{padding-block:12px 44px}
+  .dnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .dmode{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+  .dmode button{border:0;background:none;cursor:pointer;padding:5px 13px;border-radius:999px;font:700 12.5px/1.2 var(--sans);color:var(--muted);transition:background .2s,color .2s}
+  .dmode button:hover{color:var(--ink)}
+  .dmode button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+  /* 1바닥 콤팩트 브리프 (brief 데이터가 있는 활동에만 표시 · 기존 토큰만 사용) */
+  .dbrief{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+  .db-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .db-title-wrap{min-width:0;flex:1 1 520px}
+  .db-toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .db-meta{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .db-head h1{margin-top:5px;font-size:clamp(22px,2.4vw,28px);font-weight:800;line-height:1.18;letter-spacing:-.03em}
+  .db-lead{margin-top:4px;font-size:13.5px;line-height:1.48;color:var(--text)}
+  .db-head-cta{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 13px/1.2 var(--sans);cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .25s var(--ease)}
+  .db-head-cta:hover{border-color:var(--accent);color:var(--accent-text);transform:translateX(2px)}
+  .db-head-cta .i{width:13px;height:13px}
+
+  .db-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:14px;align-items:stretch}
+  .db-vis{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .db-board{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);cursor:zoom-in;transition:border-color .2s,transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .db-board:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .db-board img{display:block;width:100%;height:auto;aspect-ratio:1400/920;object-fit:cover}
+  .db-zoom{position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:var(--bar);border:1px solid var(--line);font:700 11.5px/1.2 var(--sans);color:var(--ink);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .db-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+  .db-thumb{padding:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--soft);cursor:zoom-in;transition:border-color .2s,transform .2s var(--ease)}
+  .db-thumb:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .db-thumb img{display:block;width:100%;height:46px;object-fit:cover;object-position:top center}
+
+  .db-info{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .db-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+  .db-metric{padding:10px 14px;border-radius:13px;background:var(--soft);border:1px solid var(--line)}
+  .db-metric.hi{background:var(--accent-soft);border-color:var(--accent)}
+  .db-metric small{display:block;font:800 10.5px/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .db-metric.hi small{color:var(--accent-text)}
+  .db-metric b{display:block;margin-top:3px;font:800 19px/1.2 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+  .db-metric.hi b{color:var(--accent-text)}
+  .db-metric span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--text)}
+
+  .db-card{padding:11px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);flex:1;display:flex;flex-direction:column;justify-content:center}
+  .db-k{font:800 11.5px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+  .db-did{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}
+  .db-did li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:baseline;font-size:13px;line-height:1.45;color:var(--text)}
+  .db-did li b{font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
+
+  .db-lesson{padding:10px 14px;border-radius:0 13px 13px 0;background:var(--accent-soft);border:1px solid var(--line);border-left:3px solid var(--accent)}
+  .db-lesson p{margin-top:4px;font-size:13px;line-height:1.5;color:var(--ink);font-weight:600}
+
+  .db-story{padding:10px 14px 12px;border-radius:15px;background:var(--soft);border:1px solid var(--line)}
+  .db-story-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .db-steps{margin-top:8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .db-step{position:relative;padding:8px 10px;border-radius:11px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:3px;min-width:0}
+  .db-step.hi{background:var(--accent-soft);border-color:var(--accent)}
+  .db-step-n{font:800 10.5px/1 var(--display);letter-spacing:.08em;color:var(--accent-text)}
+  .db-step-t{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.25}
+  .db-step-d{font-size:11.5px;line-height:1.38;color:var(--muted)}
+  .db-step.hi .db-step-d{color:var(--ink)}
+
+  .dfull[hidden],.dbrief[hidden]{display:none!important}
+
+  @media (max-width:980px){
+    .db-grid{grid-template-columns:1fr}
+    .db-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    .db-thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .db-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .db-did li{grid-template-columns:1fr;gap:2px}
+    .db-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+
   .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--muted);transition:color .2s,transform .3s var(--ease)}
   .back:hover{color:var(--ink);text-decoration:none;transform:translateX(-2px)}
   .dtop{margin-top:28px;padding-bottom:32px;border-bottom:1px solid var(--line)}
@@ -1084,9 +1156,9 @@
     <p class="num" data-t="footer.updated" hidden></p>
   </div>
 </footer>
-<script src="content/common.js?v=1795674730"></script>
-<script src="content/ko.js?v=1795674730"></script>
-<script src="content/en.js?v=1795674730"></script>
+<script src="content/common.js?v=1796305312"></script>
+<script src="content/ko.js?v=1796305312"></script>
+<script src="content/en.js?v=1796305312"></script>
 <script>
 (function(){
   "use strict";
@@ -2120,28 +2192,198 @@
 
   /* ---------- detail renderer ---------- */
 
+  var detailMode = "brief", detailModeId = null;
+  function briefOf(id){ return (L().activities[id] || {}).brief || null; }
+
+  function renderBrief(a, br, pics, onOpenFull){
+    var wrap = el("div","dbrief");
+    var pn = panelOf(a.id) || {};
+    var isKo = lang === "ko";
+
+    // 1. 압축 헤더
+    var head = el("div","db-head");
+    var tw = el("div","db-title-wrap");
+    var tr = el("div","db-toprow");
+    tr.appendChild(catBadge(a.cat));
+    var metaParts = [pn.period || dateOf(a)];
+    if(pn.scale) metaParts.push(pn.scale);
+    if(pn.where) metaParts.push(pn.where);
+    tr.appendChild(el("span","db-meta", metaParts.filter(Boolean).join(" · ")));
+    tw.appendChild(tr);
+    tw.appendChild(el("h1", null, a[lang]));
+    if(br.headline) tw.appendChild(rich("p","db-lead", br.headline));
+    head.appendChild(tw);
+
+    var ctaTop = el("button","db-head-cta");
+    ctaTop.type = "button";
+    ctaTop.appendChild(document.createTextNode(isKo ? "상세 과정 보기" : "Read full story"));
+    ctaTop.appendChild(icon("ic-arrow"));
+    ctaTop.addEventListener("click", onOpenFull);
+    head.appendChild(ctaTop);
+    wrap.appendChild(head);
+
+    // 2. 중앙 2열: 좌(통합 시각화 보드 + 썸네일) / 우(핵심 수치 · 구현 요약 · 교훈)
+    var grid = el("div","db-grid");
+
+    var vis = el("div","db-vis");
+    var boardImg = pics.board ? (typeof pics.board === "string" ? pics.board : (pics.board[lang] || pics.board.ko || pics.board.en)) : pics.cover;
+    if(boardImg){
+      var bb = el("button","db-board");
+      bb.type = "button";
+      bb.setAttribute("aria-label", isKo ? "구현 요약 보드 크게 보기" : "Zoom visual summary board");
+      var bi = document.createElement("img");
+      bi.src = imgSrc(boardImg); bi.alt = ""; bi.decoding = "async";
+      bb.appendChild(bi);
+      bb.appendChild(el("span","db-zoom", isKo ? "클릭해 확대" : "Click to zoom"));
+      bb.addEventListener("click", function(){ openShot(imgSrc(boardImg), a[lang]); });
+      vis.appendChild(bb);
+    }
+    if(pics.shots && pics.shots.length){
+      var ptitle = (L().activities[a.id] || {}).photosTitle || T.photos[lang];
+      var th = el("div","db-thumbs");
+      pics.shots.slice(0, 6).forEach(function(n, si){
+        var tb = el("button","db-thumb");
+        tb.type = "button";
+        tb.setAttribute("aria-label", ptitle + " " + (si + 1) + " / " + pics.shots.length);
+        var ti = document.createElement("img");
+        ti.src = imgSrc(n); ti.alt = ""; ti.loading = "lazy"; ti.decoding = "async";
+        tb.appendChild(ti);
+        tb.addEventListener("click", function(){
+          openDeck(pics.shots.map(imgSrc), pics.shots.map(function(_, k){ return ptitle + " " + (k + 1) + " / " + pics.shots.length; }), si);
+        });
+        th.appendChild(tb);
+      });
+      vis.appendChild(th);
+    }
+    grid.appendChild(vis);
+
+    var info = el("div","db-info");
+    if(br.metrics && br.metrics.length){
+      var ms = el("div","db-metrics");
+      br.metrics.slice(0, 3).forEach(function(m){
+        var mc = el("div", m.hi ? "db-metric hi" : "db-metric");
+        mc.appendChild(el("small", null, m.k));
+        mc.appendChild(el("b", null, m.v));
+        if(m.sub) mc.appendChild(el("span", null, m.sub));
+        ms.appendChild(mc);
+      });
+      info.appendChild(ms);
+    }
+    if(br.did && br.did.length){
+      var dc = el("div","db-card");
+      dc.appendChild(el("span","db-k", br.didLabel || (isKo ? "WHAT I BUILT & FIXED" : "WHAT I BUILT & FIXED")));
+      var dl = el("ul","db-did");
+      br.did.forEach(function(item){
+        var li = el("li");
+        li.appendChild(el("b", null, item.k));
+        li.appendChild(rich("span", null, item.v));
+        dl.appendChild(li);
+      });
+      dc.appendChild(dl);
+      info.appendChild(dc);
+    }
+    if(br.lesson){
+      var ls = el("div","db-lesson");
+      ls.appendChild(el("span","db-k", br.lessonLabel || (isKo ? "KEY LESSON" : "KEY LESSON")));
+      ls.appendChild(rich("p", null, br.lesson));
+      info.appendChild(ls);
+    }
+    grid.appendChild(info);
+    wrap.appendChild(grid);
+
+    // 3. 하단 풀-폭 6단계 스토리라인 타임라인
+    if(br.steps && br.steps.length){
+      var st = el("div","db-story");
+      var sh = el("div","db-story-head");
+      sh.appendChild(el("span","db-k", br.stepsLabel || (isKo ? "PROJECT STORYLINE" : "PROJECT STORYLINE")));
+      var ctaBot = el("button","db-head-cta");
+      ctaBot.type = "button";
+      ctaBot.appendChild(document.createTextNode(isKo ? "상세 과정 · 줄글 전체 보기" : "Open detailed case study"));
+      ctaBot.appendChild(icon("ic-arrow"));
+      ctaBot.addEventListener("click", onOpenFull);
+      sh.appendChild(ctaBot);
+      st.appendChild(sh);
+
+      var sg = el("div","db-steps");
+      br.steps.forEach(function(step){
+        var sc = el("div", step.hi ? "db-step hi" : "db-step");
+        sc.appendChild(el("span","db-step-n", step.n));
+        sc.appendChild(el("span","db-step-t", step.t));
+        sc.appendChild(el("span","db-step-d", step.d));
+        sg.appendChild(sc);
+      });
+      st.appendChild(sg);
+      wrap.appendChild(st);
+    }
+
+    return wrap;
+  }
+
   function renderDetail(id){
     var view = document.getElementById("detail-view");
     view.textContent = "";
     tocState = null;
     var i = byId(id);
     if(i < 0){
+      view.classList.remove("is-brief");
       view.appendChild(el("p", null, T.notFound[lang]));
       return;
     }
     var a = ACT[i];
     document.title = a[lang] + " · JINSEOK OH";
+    if(detailModeId !== a.id){ detailModeId = a.id; detailMode = "brief"; }
 
-    // 뒤로 가기: 들어온 곳(대표 작업 / 활동 기록)으로. 주소로 바로 들어왔으면 대표 작업이면 '대표 작업', 아니면 '활동 기록'
+    var br = briefOf(a.id);
+    var pics = IMG[a.id] || {};
+
+    // 뒤로 가기 + (brief 가 있으면) 요약 / 상세 기록 전환 탭
     var toSide = cameFrom ? cameFrom === "side" : SIDE_IDS.indexOf(a.id) >= 0;
     var toWork = !toSide && (cameFrom ? cameFrom === "work" : isWork(a.id));
     var back = el("a","back");
     back.href = toSide ? "#side" : toWork ? "#work" : "#activities";
     back.appendChild(rich("span", null, '<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>'));
     back.appendChild(document.createTextNode(T[toSide ? "backSide" : toWork ? "backWork" : "back"][lang]));
-    view.appendChild(back);
 
-    var pics = IMG[a.id] || {};
+    var briefNode = null, fullWrap = null, btnBrief = null, btnFull = null;
+    function setMode(m, scrollTop){
+      detailMode = m;
+      var isB = m === "brief";
+      if(briefNode) briefNode.hidden = !isB;
+      if(fullWrap) fullWrap.hidden = isB;
+      if(btnBrief) btnBrief.setAttribute("aria-pressed", isB ? "true" : "false");
+      if(btnFull) btnFull.setAttribute("aria-pressed", isB ? "false" : "true");
+      view.classList.toggle("is-brief", isB);
+      if(scrollTop) window.scrollTo({top: 0, behavior: "smooth"});
+    }
+
+    if(br){
+      var dnav = el("div","dnav");
+      dnav.appendChild(back);
+      var seg = el("div","dmode");
+      seg.setAttribute("role","group");
+      seg.setAttribute("aria-label", lang === "ko" ? "보기 방식" : "View mode");
+      btnBrief = el("button", null, lang === "ko" ? "요약 (1-Page)" : "Brief (1-Page)");
+      btnBrief.type = "button";
+      btnFull = el("button", null, lang === "ko" ? "상세 기록" : "Full story");
+      btnFull.type = "button";
+      btnBrief.addEventListener("click", function(){ setMode("brief", true); });
+      btnFull.addEventListener("click", function(){ setMode("full", true); });
+      seg.appendChild(btnBrief);
+      seg.appendChild(btnFull);
+      dnav.appendChild(seg);
+      view.appendChild(dnav);
+
+      briefNode = renderBrief(a, br, pics, function(){ setMode("full", true); });
+      view.appendChild(briefNode);
+
+      fullWrap = el("div","dfull");
+      view.appendChild(fullWrap);
+    } else {
+      view.classList.remove("is-brief");
+      view.appendChild(back);
+    }
+
+    var target = fullWrap || view;
 
     // 표지 사진 + 제목을 나란히 놓는 상단 블록
     var dtop = el("div", pics.cover ? "dtop has-cov" : "dtop");
@@ -2170,10 +2412,10 @@
     }
     dtop.appendChild(head);
 
-    view.appendChild(dtop);
+    target.appendChild(dtop);
 
-    var pstrip = renderProjectStrip(view, a);
-    if(pstrip) view.appendChild(pstrip);
+    var pstrip = renderProjectStrip(target, a);
+    if(pstrip) target.appendChild(pstrip);
 
     // 가로로 넘겨 보는 사진 줄: 본문 위에 둬서 먼저 눈에 들어오게 합니다
     if(pics.shots && pics.shots.length){
@@ -2182,7 +2424,7 @@
       var ptitle = (L().activities[a.id] || {}).photosTitle || T.photos[lang];
       sh.appendChild(el("h2", null, ptitle + " (" + pics.shots.length + ")"));
       if(pics.shots.length > 1) sh.appendChild(el("span","hint", T.swipe[lang] + " →"));
-      view.appendChild(sh);
+      target.appendChild(sh);
 
       var strip = el("div","shots");
       pics.shots.forEach(function(n, si){
@@ -2196,7 +2438,7 @@
         b.addEventListener("click", function(){ openDeck(pics.shots.map(imgSrc), pics.shots.map(function(_, k){ return ptitle + " " + (k + 1) + " / " + pics.shots.length; }), si); });
         strip.appendChild(b);
       });
-      view.appendChild(strip);
+      target.appendChild(strip);
     }
 
     var body = el("div","body");
@@ -2380,16 +2622,18 @@
       dmain.appendChild(buildToc(heads));
     }
     dmain.appendChild(col);
-    view.appendChild(dmain);
+    target.appendChild(dmain);
 
     // 증거 자료(영상 · 발표자료)는 핵심 요약과 본문 뒤에 둡니다. 요약 패널의 버튼으로 바로 건너갈 수 있음
-    var vsec = renderVideo(view, a);
-    var dsec = renderDeck(view, a);
+    var vsec = renderVideo(target, a);
+    var dsec = renderDeck(target, a);
     if(pstrip){
       var PP = L().page.projects;
       addJump(pstrip, PP.jumpVideo, "ic-video", vsec);
       addJump(pstrip, PP.jumpDeck, "ic-book", dsec);
     }
+
+    if(br) setMode(detailMode, false);
 
     var pager = el("div","pager");
     function pagerLink(idx, kind){

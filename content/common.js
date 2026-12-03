@@ -35,6 +35,7 @@ SITE.common = {
   // · stats: node tools/side-stats.mjs 출력값. daily 는 dailyFrom 부터 날짜별 커밋 수(AI 에이전트 커밋 포함)
   side: {
     cards: [
+      {id: "cafe-menubook-redesign", status: "live", updated: "2026-12-02", icon: "", shots: ["cafe_menubook_01", "cafe_menubook_02", "cafe_menubook_04"]},
       {id: "swirld", status: "live", updated: "2026-11-18", icon: "side_icon_swirld", shots: ["swirld_01", "swirld_02", "swirld_03"]}
     ],
     list: [
@@ -64,6 +65,7 @@ SITE.common = {
     learn: {icon:"ic-book"}        // 학습 · 탐색: 듣고 보고 배운 활동
   },
   photos: {
+    "cafe-menubook-redesign": {cover:"cafe_menubook_cover", board:{ko:"cafe_menubook_board_ko", en:"cafe_menubook_board_en"}, shots:["cafe_menubook_01", "cafe_menubook_02", "cafe_menubook_03", "cafe_menubook_04", "cafe_menubook_05", "cafe_menubook_06"]},
     "swirld": {cover:"swirld_cover", shots:["swirld_01", "swirld_02", "swirld_03", "swirld_04"]},
     "warak-mentoring": {cover:"warak_classroom", shots:["warak_classroom", "warak_laptop"]},
     "intl-publication": {cover:"intl_publication_cover"},
@@ -101,6 +103,12 @@ SITE.common = {
     "ba-dive": {file:"ba_dive_slide_", count:20}
   },
   activities: [
+    {
+      id: "cafe-menubook-redesign",
+      start: "2026-11-29",
+      end: "2026-12-02",
+      category: "project"
+    },
     {id:"warak-mentoring", start:"2026-11-10", category:"edu"},
     {
       id: "swirld",
