@@ -254,13 +254,13 @@ function scanTbd(at, obj) {
 for (const [name, list] of [["projects", projects], ["featured", featured], ["archiveReps", reps]]) {
   list.forEach((id) => { if (!ids.includes(id)) E(`common.js ${name}: "${id}" 에 해당하는 활동이 없습니다`); });
 }
-projects.forEach((id) => { if (featured.includes(id)) W(`common.js: "${id}" 가 projects 와 featured 에 모두 있습니다 (SELECTED WORK 에 두 번 나옴)`); });
-reps.forEach((id) => { if (projects.includes(id) || featured.includes(id)) W(`common.js archiveReps: "${id}" 는 이미 SELECTED WORK 에 나오는 활동입니다 (겹치지 않게)`); });
+// 메인 화면에 나오는 대표 목록은 archiveReps 하나입니다 (projects · featured 는 SELECTED WORK 를 되살릴 때 쓰려고 남긴 데이터)
+const sideIds = ((C.side || {}).cards || []).map((c) => c.id);
+reps.forEach((id) => { if (sideIds.includes(id)) W(`common.js archiveReps: "${id}" 는 사이드 프로젝트 카드입니다 (겹치지 않게)`); });
 cats.forEach((c) => {
   const n = reps.filter((id) => (C.activities.find((a) => a.id === id) || {}).category === c).length;
   if (n !== 1) W(`common.js archiveReps: 구분 "${c}" 의 대표 활동이 ${n}개입니다 (구분마다 정확히 1개)`);
 });
-if (featured.length !== 4) W(`common.js featured: ${featured.length}개 (대표 활동 카드는 4장 기준으로 설계되어 있습니다: 넓은 화면 2×2, 휴대폰 2×2)`);
 
 /* ---------- 4. 사진 · 영상 · 발표자료 파일 ---------- */
 const usedImages = new Set(["hero"]);   // hero.webp 는 index.html 의 og:image

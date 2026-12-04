@@ -45,7 +45,7 @@ SITE.en = {
       gpaMax: "/ 4.5",
       headline: "Connecting Technology, People, and Industry.",
       intro: "I have built hands-on experience across technology, education, service planning and global projects. Beyond understanding technology itself, I focus on how planning and field execution bring it to the real needs of people and organizations.",
-      buttonWork: "See selected work",
+      buttonWork: "View activities",
       buttonCv: "Download CV",
       cvOther: "Korean CV"
     },
@@ -159,7 +159,7 @@ SITE.en = {
     back: "Back to activity log",
     backWork: "Back to selected work",
     backSide: "Back to side projects",
-    workRef: "Featured above",
+    workRef: "In side projects",
     prev: "Previous",
     next: "Next",
     files: "Attachments",

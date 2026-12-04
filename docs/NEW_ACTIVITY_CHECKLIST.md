@@ -17,8 +17,8 @@
 
 | 고치는 파일 | 항상 | 필요할 때만 |
 | --- | --- | --- |
-| `content/common.js` | `activities` 에 한 줄 | `photos` · `decks` · `projects` · `featured` · `archiveReps` · `volunteerLog` |
-| `content/ko.js` | `activities[id]` | `page.work.featuredSub`(대표 활동을 바꿨을 때) · `volunteerLog` 이름 |
+| `content/common.js` | `activities` 에 한 줄 | `photos` · `decks` · `archiveReps` · `volunteerLog` (`projects` · `featured` 는 화면에 없는 보관 데이터) |
+| `content/ko.js` | `activities[id]` | `volunteerLog` 이름 |
 | `content/en.js` | `activities[id]` (ko.js 와 같은 모양) | 위와 같음 |
 | `img/` · `video/` | — | 표지 · 사진 · 슬라이드 · 포스터 · 영상 |
 | `index.html` | 맨 아래 `?v=숫자` 세 곳 | **그 밖에는 고치지 않습니다** |
@@ -58,7 +58,7 @@
 | 영어 내용이 없다 | 한국어를 바탕으로 **영어도 함께 씁니다**(비워 두면 영어 화면의 본문이 빕니다). 고유 이름의 영문 표기를 확인할 수 없으면 보고에 적습니다 |
 | 사진이 없다 | 표지 · 사진 줄 없이 만듭니다. 임의의 그림 · 스톡 사진 · 생성 이미지를 넣지 않습니다 |
 | 사진이 세로형뿐이다 | 표지로는 가장 가로에 가까운 것을 고르거나 표지를 비우고 사진 줄에만 넣습니다 |
-| 메인 화면에 올릴지 말이 없다 | `projects` · `featured` · `archiveReps` 를 **바꾸지 않습니다.** 활동 기록 목록에는 자동으로 들어갑니다 |
+| 메인 화면에 올릴지 말이 없다 | `archiveReps` 를 **바꾸지 않습니다.** 활동 기록 목록에는 자동으로 들어갑니다 |
 | 날짜가 '2024년 봄' 정도로만 있다 | 임의의 날짜를 만들지 않습니다. 정렬에 쓸 가장 이른 날짜를 넣고 `noDate:true` 로 화면에서 숨긴 뒤 보고합니다 |
 | 숫자 · 사실이 확인되지 않는다 | 그 칸을 비우거나 `[확인 필요] …` 로 적고(화면에 점선으로 표시됨) 보고에 목록으로 남깁니다. **지어내지 않습니다** |
 | 사진에 다른 사람의 얼굴 · 주소가 있다 | 올리지 않고 먼저 알립니다. 흐림 처리된 파일을 받아서 진행합니다 |
@@ -169,8 +169,7 @@ ffmpeg -ss 3 -i video/이름.mp4 -frames:v 1 -vf scale=1280:720 /tmp/poster.png 
 "새id": {file:"접두어_slide_", count:15},
 ```
 
-- [ ] (요청받았을 때만) 메인 화면 노출을 바꿨다 — [CONTENT_GUIDELINES 10장](CONTENT_GUIDELINES.md#10-메인-화면에-내보내기). `featured` 를 바꿨다면 `ko/en.js` 의 `page.work.featuredSub` 도 고친다.
-- [ ] 봉사 시간이 생겼으면 `volunteerLog.records` 에 줄을 더하고 `issued` 를 고쳤다.
+- [ ] (요청받았을 때만) 메인 화면 노출을 바꿨다 — [CONTENT_GUIDELINES 10장](CONTENT_GUIDELINES.md#10-메인-화면에-내보내기).- [ ] 봉사 시간이 생겼으면 `volunteerLog.records` 에 줄을 더하고 `issued` 를 고쳤다.
 
 ---
 
@@ -381,7 +380,7 @@ sed -i "s/\.js?v=[0-9]*/.js?v=$(date +%s)/g" index.html
 1. 추가한 활동의 id · 구분 · 유형과, 그렇게 정한 이유(지시가 없었을 때).
 2. 고친 파일과 새로 넣은 사진 · 영상 목록.
 3. `[확인 필요]` 로 남긴 값과 확인하지 못한 영문 표기.
-4. 메인 화면 노출(`projects` · `featured` · `archiveReps`)을 바꿨는지 여부.
+4. 메인 화면 노출(`archiveReps`)을 바꿨는지 여부.
 5. 검사 결과(오류 · 경고 수)와 확인한 화면 폭 · 언어 · 어두운 화면.
 
 ---
@@ -398,7 +397,7 @@ sed -i "s/\.js?v=[0-9]*/.js?v=$(date +%s)/g" index.html
 - `index.html` 에 활동 하나만을 위한 CSS · HTML · JavaScript 를 더하지 않습니다.
 - 새 색 · 새 글자 크기 · 새 블록 종류를 만들지 않습니다. 필요하면 제안합니다.
 - 구분(category)을 늘리지 않습니다.
-- 요청 없이 `projects` · `featured` · `archiveReps` 와 메인 화면 문구를 바꾸지 않습니다.
+- 요청 없이 `archiveReps` 와 메인 화면 문구를 바꾸지 않습니다.
 - 받지 않은 사실 · 숫자 · 인용 · 사진을 만들어 넣지 않습니다.
 - `.png` · `.jpg` 를 `img/` 에 넣지 않습니다(`.webp` 만 불러옵니다).
 - 한쪽 언어만 올리지 않습니다.

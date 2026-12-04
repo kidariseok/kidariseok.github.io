@@ -46,7 +46,7 @@ SITE.ko = {
       gpaMax: "/ 4.5",
       headline: "기술과 사람, 산업을 연결합니다.",
       intro: "기술, 교육, 서비스 기획, 글로벌 현장을 두루 경험하며 시야를 넓혀 왔습니다. 기술을 아는 데서 멈추지 않고, 기획과 현장 운영을 통해 기술이 사람과 조직의 실제 문제에 닿는 방식을 고민합니다.",
-      buttonWork: "대표 작업 보기",
+      buttonWork: "활동 보기",
       buttonCv: "CV 다운로드",
       cvOther: "English CV"
     },
@@ -168,7 +168,7 @@ SITE.ko = {
     back: "활동 기록으로",
     backWork: "대표 작업으로",
     backSide: "사이드 프로젝트로",
-    workRef: "위에서 소개",
+    workRef: "사이드 프로젝트에서 소개",
     prev: "이전 활동",
     next: "다음 활동",
     files: "첨부 자료",

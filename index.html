@@ -56,7 +56,7 @@
   }
 
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px));scrollbar-gutter:stable}
   body{
     margin:0;background:var(--paper);color:var(--text);
     font-family:var(--sans);font-size:16px;line-height:1.7;
@@ -182,8 +182,8 @@
   .sheet > section{background:var(--paper)}
   section{padding-block:88px}
   section.tint{background:var(--soft)}
-  /* 첫 화면 아래쪽에서 SELECTED WORK 제목이 바로 보이도록 위 여백만 조금 줄임 */
-  #work{padding-top:64px}
+  /* 첫 화면 아래쪽에서 활동 기록 제목이 바로 보이도록 위 여백만 조금 줄임 */
+  #activities{padding-top:64px}
   .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
   .shead h2{font-size:clamp(26px,3vw,34px);font-weight:800}
   .shead .count{font:800 clamp(26px,3vw,34px)/1.25 var(--display);color:var(--accent-text);margin-left:10px}
@@ -572,9 +572,9 @@
 
   /* ---- 상세 페이지 ---- */
   .detail{padding-block:40px 90px}
-  .detail.is-brief{padding-block:12px 44px}
-  .dnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .dmode{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+  .detail.is-brief{padding-bottom:44px}   /* 위 여백은 다른 상세와 같게: 요약 ↔ 상세 기록을 바꿔도 위의 버튼이 움직이지 않음 */
+  .dnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:2px}   /* 2px: 토글이 없는 상세의 '뒤로' 링크와 같은 높이 */
+  .dmode{margin-block:-4px;display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
   .dmode button{border:0;background:none;cursor:pointer;padding:5px 13px;border-radius:999px;font:700 12.5px/1.2 var(--sans);color:var(--muted);transition:background .2s,color .2s}
   .dmode button:hover{color:var(--ink)}
   .dmode button[aria-pressed="true"]{background:var(--accent);color:#fff}
@@ -1004,10 +1004,8 @@
   <div class="wrap bar-in">
     <a class="mark" href="#top">JINSEOK OH<span>.</span></a>
     <nav class="links" aria-label="섹션">
-      <a href="#work" data-t="nav.work">작업</a>
-      <a href="#side" data-t="nav.side">사이드 프로젝트</a>
-      <a href="#about" data-t="nav.about">소개</a>
       <a href="#activities" data-t="nav.activities">활동</a>
+      <a href="#side" data-t="nav.side">사이드 프로젝트</a>
       <a href="#credentials" data-t="nav.credentials">이력</a>
       <a href="#contact" data-t="nav.contact">연락</a>
     </nav>
@@ -1039,7 +1037,7 @@
           <div class="hero-foot">
             <p class="headline" data-t="hero.headline"></p>
             <div class="hero-cta">
-              <a class="btn solid" href="#work"><span data-t="hero.buttonWork">대표 작업 보기</span><svg class="i"><use href="#ic-arrow"/></svg></a>
+              <a class="btn solid" href="#activities"><span data-t="hero.buttonWork">활동 보기</span><svg class="i"><use href="#ic-arrow"/></svg></a>
               <!-- CV 버튼: 화면 언어(KO/EN)에 맞는 PDF를 받음. 파일 주소는 common.js 의 cv, 글자는 ko.js / en.js 의 hero.buttonCv · cvOther
                    옆 작은 링크는 다른 언어 CV -->
               <a class="btn ghost" id="cv-main" href="cv/Jinseok_Oh_CV_KO.pdf" download><span data-t="hero.buttonCv">CV 다운로드</span><svg class="i i-dl"><use href="#ic-download"/></svg></a>
@@ -1053,18 +1051,15 @@
 
     <!-- 첫 화면 다음에 이어지는 판. 아래 섹션은 모두 이 안에 있습니다 -->
     <div class="sheet">
-      <!-- ── SELECTED WORK: 무엇을 했나 (깊이) ─────────────────────────
-           프로젝트 카드는 common.js 의 projects, 대표 활동 카드는 common.js 의 featured.
-           글자는 ko/en.js 의 page.work, 활동별 proj(프로젝트) · card(대표 활동 두 줄) -->
-      <section id="work">
+      <!-- ── 활동 기록 (ACTIVITY ARCHIVE): 첫 장. 접힌 상태는 대표 활동(common.js 의 archiveReps), 버튼으로 구분마다 한 칸씩 나머지를 펼침 ──
+           SELECTED WORK(#work: 프로젝트 · 대표 활동 카드)와 소개(#about)는 첫 화면에서 뺐습니다. 그리는 코드 · 데이터 · 스타일은 남아 있음 (docs/DESIGN_SYSTEM.md) -->
+      <section id="activities">
         <div class="wrap">
-          <p class="st-kicker" data-t="work.kicker">SELECTED WORK</p>
-          <div class="shead"><h2 data-t="work.title"></h2></div>
-          <p class="sdesc" data-t="work.desc"></p>
-          <div class="wsub"><h3 data-t="work.projects">프로젝트</h3><span data-t="work.projectsSub"></span></div>
-          <div class="pshow" id="project-list"></div>
-          <div class="wsub"><h3 data-t="work.featured">대표 활동</h3><span data-t="work.featuredSub"></span></div>
-          <div class="feature" id="featured-list"></div>
+          <p class="st-kicker" data-t="activities.kicker">ACTIVITY ARCHIVE</p>
+          <div class="shead"><h2><span data-t="activities.title">활동 기록</span><span class="count num" data-t="activities.count">20</span></h2></div>
+          <p class="sdesc" data-t="activities.description"></p>
+          <div class="arch" id="board"></div>
+          <div class="all"><button class="btn line" type="button" id="tl-more" aria-controls="board" aria-expanded="false" hidden></button></div>
         </div>
       </section>
 
@@ -1078,29 +1073,9 @@
         </div>
       </section>
 
-      <!-- ── 소개: 위의 작업을 해석하는 네 단계 (글자는 ko.js / en.js 의 page.about.steps). 마우스를 올린 단계로 파란 상자가 움직이고, 가만히 있을 땐 em:true 인 단계에 머묾 ── -->
-      <section id="about" class="tint">
-        <div class="wrap">
-          <p class="st-kicker" data-t="about.kicker">ABOUT</p>
-          <h2 class="st-title" data-t="about.title"></h2>
-          <ol class="steps" id="about-steps"></ol>
-        </div>
-      </section>
-
-      <!-- ── 활동 기록 (ACTIVITY ARCHIVE): 구분마다 한 칸. 처음엔 칸마다 대표 하나(common.js 의 archiveReps), 버튼으로 나머지를 칸 아래에 펼침 ── -->
-      <section id="activities">
-        <div class="wrap">
-          <p class="st-kicker" data-t="activities.kicker">ACTIVITY ARCHIVE</p>
-          <div class="shead"><h2><span data-t="activities.title">활동 기록</span><span class="count num" data-t="activities.count">20</span></h2></div>
-          <p class="sdesc" data-t="activities.description"></p>
-          <div class="arch" id="board"></div>
-          <div class="all"><button class="btn line" type="button" id="tl-more" aria-controls="board" aria-expanded="false" hidden></button></div>
-        </div>
-      </section>
-
       <!-- ── 이력 (RECORDS): EDUCATION · LANGUAGE · CERTIFICATION · SCHOLARSHIP · VOLUNTEER 다섯 줄
            (common.js 의 tiles · certGroups · awards · volunteerLog) ── -->
-      <section id="credentials" class="tint">
+      <section id="credentials">
         <div class="wrap">
           <p class="st-kicker" data-t="credentials.kicker">RECORDS</p>
           <div class="shead"><h2 data-t="credentials.title">이력</h2></div>
@@ -1156,9 +1131,9 @@
     <p class="num" data-t="footer.updated" hidden></p>
   </div>
 </footer>
-<script src="content/common.js?v=1796305312"></script>
-<script src="content/ko.js?v=1796305312"></script>
-<script src="content/en.js?v=1796305312"></script>
+<script src="content/common.js?v=1796310556"></script>
+<script src="content/ko.js?v=1796310556"></script>
+<script src="content/en.js?v=1796310556"></script>
 <script>
 (function(){
   "use strict";
@@ -1219,11 +1194,10 @@
       u: {ko: k.unit || "", en: e.unit || ""}, n: {ko: k.note || "", en: e.note || ""}, more: {ko: k.more || "", en: e.more || ""}};
   });
   var FEATURED = C.featured || [];
-  // 'SELECTED WORK'에 나오는 활동 (프로젝트 + 대표 활동): 활동 기록에서는 칸 맨 아래에 이름만
-  // 사이드 프로젝트(#side): 대표 카드는 활동(상세 페이지 있음)이라 활동 기록에서는 SELECTED WORK 처럼 맨 아래 이름만. 규칙 docs/SIDE_PROJECTS.md
+  // 사이드 프로젝트(#side): 대표 카드는 활동(상세 페이지 있음)이라 활동 기록에서는 칸 맨 아래에 이름만. 규칙 docs/SIDE_PROJECTS.md
   var SIDE = C.side || {cards: [], list: [], tools: [], stats: null};
   var SIDE_IDS = (SIDE.cards || []).map(function(c){ return c.id; });
-  function isWork(id){ return (C.projects || []).indexOf(id) >= 0 || FEATURED.indexOf(id) >= 0 || SIDE_IDS.indexOf(id) >= 0; }
+  function isSide(id){ return SIDE_IDS.indexOf(id) >= 0; }
   var T = {};
   Object.keys(KO.ui).forEach(function(k){ T[k] = {ko: KO.ui[k], en: EN.ui[k] != null ? EN.ui[k] : KO.ui[k]}; });
   function L(){ return lang === "ko" ? KO : EN; }   // 지금 언어의 문구 파일
@@ -1231,7 +1205,7 @@
   var lang = "ko";        // 처음 열었을 때의 언어. "en" 으로 바꾸면 영어로 시작합니다
   var tlOpen = false;       // 활동 기록의 나머지 활동을 펼쳤는지
   var listScroll = 0;
-  var cameFrom = null;      // 상세 페이지로 들어온 곳 ("work" · "activities"): 상세 맨 위 '뒤로' 링크가 그곳으로 돌아감
+  var cameFrom = null;      // 상세 페이지로 들어온 곳 ("side" · "activities"): 상세 맨 위 '뒤로' 링크가 그곳으로 돌아감
 
   function el(tag, cls, text){
     var n = document.createElement(tag);
@@ -1654,6 +1628,7 @@
   // 넓은 화면은 왼쪽 글 · 오른쪽 사진, 휴대폰은 CSS 로 사진을 위로 올려 2×2 작은 카드가 됨 (내용은 같음)
   function renderFeatured(){
     var box = document.getElementById("featured-list");
+    if(!box) return;
     box.textContent = "";
     FEATURED.forEach(function(id){
       var i = byId(id);
@@ -2063,9 +2038,9 @@
   }
 
   // 활동 기록 (ACTIVITY ARCHIVE): 구분(common.js 의 categories 순서)마다 한 칸
-  // · 접어 둔 상태: 칸마다 대표 활동 하나 (common.js 의 archiveReps, SELECTED WORK 와 겹치지 않는 활동)
-  // · '전체 활동 20개 보기': 칸 아래로 나머지 활동이 펼쳐짐 (common.js 의 activities 순서)
-  // 각 활동은 제목 + 맡은 역할 한 줄 (panel.role, 없으면 목록용 짧은 요약). SELECTED WORK 활동은 칸 맨 아래에 이름만
+  // · 접어 둔 상태: 칸마다 대표 활동 하나 (common.js 의 archiveReps)
+  // · '전체 활동 보기': 칸 아래로 나머지 활동이 펼쳐짐 (common.js 의 activities 순서)
+  // 각 활동은 제목 + 맡은 역할 한 줄 (panel.role, 없으면 목록용 짧은 요약). 사이드 프로젝트 활동은 칸 맨 아래에 이름만
   function roleOf(a){
     var pn = (L().activities[a.id] || {}).panel || (KO.activities[a.id] || {}).panel || {};
     return pn.role || (lang === "ko" ? a.sko : a.sen) || "";
@@ -2079,7 +2054,7 @@
     Object.keys(CAT).forEach(function(k){
       var all = ACT.filter(function(a){ return a.cat === k; });
       if(!all.length) return;
-      var rep = all.filter(function(a){ return reps.indexOf(a.id) >= 0; })[0] || all.filter(function(a){ return !isWork(a.id); })[0];
+      var rep = all.filter(function(a){ return reps.indexOf(a.id) >= 0; })[0] || all.filter(function(a){ return !isSide(a.id); })[0];
       var col = el("div","acol " + CAT[k].cls);
       var h = el("h3");
       h.appendChild(icon(CAT[k].ic));
@@ -2095,7 +2070,7 @@
         col.appendChild(c);
       }
       if(tlOpen){
-        var rest = all.filter(function(a){ return a !== rep && !isWork(a.id); });
+        var rest = all.filter(function(a){ return a !== rep && !isSide(a.id); });
         if(rest.length){
           var ul = el("ul","alist");
           rest.forEach(function(a){
@@ -2108,7 +2083,7 @@
           });
           col.appendChild(ul);
         }
-        var works = all.filter(function(a){ return isWork(a.id); });
+        var works = all.filter(function(a){ return isSide(a.id); });
         if(works.length){
           var ref = el("p","aref");
           ref.appendChild(el("em", null, T.workRef[lang]));
@@ -2338,11 +2313,10 @@
 
     // 뒤로 가기 + (brief 가 있으면) 요약 / 상세 기록 전환 탭
     var toSide = cameFrom ? cameFrom === "side" : SIDE_IDS.indexOf(a.id) >= 0;
-    var toWork = !toSide && (cameFrom ? cameFrom === "work" : isWork(a.id));
     var back = el("a","back");
-    back.href = toSide ? "#side" : toWork ? "#work" : "#activities";
+    back.href = toSide ? "#side" : "#activities";
     back.appendChild(rich("span", null, '<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>'));
-    back.appendChild(document.createTextNode(T[toSide ? "backSide" : toWork ? "backWork" : "back"][lang]));
+    back.appendChild(document.createTextNode(T[toSide ? "backSide" : "back"][lang]));
 
     var briefNode = null, fullWrap = null, btnBrief = null, btnFull = null;
     function setMode(m, scrollTop){
@@ -2889,7 +2863,7 @@
     var l = e.target.closest && e.target.closest('a[href^="#a/"]');
     if(!l) return;
     var sec = l.closest("#list-view section");
-    if(sec && (sec.id === "work" || sec.id === "side" || sec.id === "activities")) cameFrom = sec.id;
+    if(sec && (sec.id === "side" || sec.id === "activities")) cameFrom = sec.id;
   });
   window.addEventListener("hashchange", route);
 
