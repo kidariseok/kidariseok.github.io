@@ -39,6 +39,7 @@ SITE.ko = {
   page: {
     // 상단 메뉴 5개 (휴대폰에서는 상단 바 아래에 가로 한 줄로 나옵니다)
     nav: {work:"작업", side:"사이드 프로젝트", about:"소개", activities:"활동", credentials:"이력", contact:"연락"},
+    tabs: {label: "보기 선택", acts: "활동 · 이력", side: "사이드 프로젝트"},   // 첫 화면 아래 탭 (label 은 화면 읽기 프로그램용 이름)
     hero: {
       school: "성균관대학교 컴퓨터교육과 · 2024학번",
       // 학교 줄 끝 배지. 학점은 여기와 '이력' EDUCATION 줄, 두 곳에만 나옵니다
@@ -79,15 +80,15 @@ SITE.ko = {
       statNote: "커밋 수는 GitHub 저장소 {repos}개의 기본 브랜치 기준이며, AI 에이전트가 남긴 커밋을 포함합니다. AI 작업 시간은 Claude Code · Codex 로컬 로그에서 15분 이상 비어 있는 구간을 제외해 계산한 최소치입니다.",
       less: "적음", more: "많음", commitsOn: "{date} · {n}커밋",
       flow: [
-        {k: "SEP · PROTOTYPE", t: "아이디어 바로 띄워 보기", p: "처음에는 떠오른 아이디어를 Claude 아티팩트로 한 장짜리 화면에 바로 띄워 보며 가능성을 확인했습니다.", chips: ["COMMET 연말 편지", "handchord"]},
-        {k: "OCT · DELEGATE", t: "여러 AI에게 일 나누기", p: "만들고 싶은 규모가 커지자 일을 티켓 단위로 쪼개 Claude Code · Codex · Antigravity에 나눠 맡기고, 결과 승인에 집중했습니다.", chips: ["FIGHTSHOOT", "Live A Life", "HELLCORD"]},
-        {k: "NOV · SHIP & OPERATE", t: "출시하고 운영하기", p: "그 흐름이 App Store 출시와 서비스 배포로 이어졌고, 여러 AI가 같은 기억을 읽고 움직이는 운영 체계까지 갖추게 됐습니다.", chips: ["SWIRLD", "올해 저는 당신에게", "Orca + 볼트"]}
+        {k: "01 · PROTOTYPE", t: "아이디어 바로 띄워 보기", p: "처음에는 떠오른 아이디어를 Claude 아티팩트로 한 장짜리 화면에 바로 띄워 보며 가능성을 확인했습니다.", chips: ["COMMET 연말 편지", "handchord"]},
+        {k: "02 · DELEGATE", t: "여러 AI에게 일 나누기", p: "만들고 싶은 규모가 커지자 일을 티켓 단위로 쪼개 Claude Code · Codex · Antigravity에 나눠 맡기고, 결과 승인에 집중했습니다.", chips: ["FIGHTSHOOT", "Live A Life", "HELLCORD"]},
+        {k: "03 · SHIP & OPERATE", t: "출시하고 운영하기", p: "그 흐름이 App Store 출시와 서비스 배포로 이어졌고, 여러 AI가 같은 기억을 읽고 움직이는 운영 체계까지 갖추게 됐습니다.", chips: ["SWIRLD", "올해 저는 당신에게", "Orca + 볼트"]}
       ],
       cardsHead: "대표 프로젝트", cardsSub: "막힌 지점과 해결 과정을 상세 기록으로 남겼습니다",
       labels: {why: "WHY", meai: "ME vs AI", stuck: "STUCK → FIX", me: "나:", ai: "AI:", go: "상세 기록 보기"},
       cards: {
-        "cafe-menubook-redesign": {meta: "DEC · 웹 UI/UX · 인계 완료", what: "로컬 스페셜티 카페의 QR 메뉴북을 공개 범위로 역분석·리디자인하고, AI용 디자인 참고 팩을 전달해 실매장에 반영됐습니다.", why: "차분한 매장 분위기와 어긋나는 QR 메뉴북과 보안·탐색 아쉬움을 샌드박스 격리 환경에서 검증해 개선하고 싶었습니다.", me: "공개 역분석 안전선 · 정보 위계·유리 주문서 기획 · AI용 인계 팩 전략", ai: "소스 분석 · Figma/React 시안 · 샌드박스 연동 검증", stuck: "샌드박스 DB에서 EventSource 11개 연결이 막히고, 제안 후 사장님이 직접 로그인 허브를 도입함", fix: "Firebase SDK 단일 연결로 교체하고, 덮어쓰기 대신 1쪽 전달서 + AI용 디자인 참고 팩으로 인계"},
-        swirld: {meta: "NOV · iOS · 웹 앱", what: "교환학생을 위해 기획해 App Store에 출시한 다중통화 가계부입니다.", why: "여러 통화로 쓴 생활비를 실제 환전 환율 기준으로 한눈에 보고 싶었습니다.", me: "문제 정의 · 금액 저장 규칙 · 출시 검수", ai: "앱 구현", stuck: "오늘 환율로 계산하면 3,000코루나 중 쓴 300의 실제 원가가 어긋남", fix: "첫 스키마부터 정수 단위와 환전 묶음별 원화 원가 저장"}
+        "cafe-menubook-redesign": {meta: "웹 UI/UX · 인계 완료", what: "로컬 스페셜티 카페의 QR 메뉴북을 공개 범위로 역분석·리디자인하고, AI용 디자인 참고 팩을 전달해 실매장에 반영됐습니다.", why: "차분한 매장 분위기와 어긋나는 QR 메뉴북과 보안·탐색 아쉬움을 샌드박스 격리 환경에서 검증해 개선하고 싶었습니다.", me: "공개 역분석 안전선 · 정보 위계·유리 주문서 기획 · AI용 인계 팩 전략", ai: "소스 분석 · Figma/React 시안 · 샌드박스 연동 검증", stuck: "샌드박스 DB에서 EventSource 11개 연결이 막히고, 제안 후 사장님이 직접 로그인 허브를 도입함", fix: "Firebase SDK 단일 연결로 교체하고, 덮어쓰기 대신 1쪽 전달서 + AI용 디자인 참고 팩으로 인계"},
+        swirld: {meta: "iOS · 웹 앱", what: "교환학생을 위해 기획해 App Store에 출시한 다중통화 가계부입니다.", why: "여러 통화로 쓴 생활비를 실제 환전 환율 기준으로 한눈에 보고 싶었습니다.", me: "문제 정의 · 금액 저장 규칙 · 출시 검수", ai: "앱 구현", stuck: "오늘 환율로 계산하면 3,000코루나 중 쓴 300의 실제 원가가 어긋남", fix: "첫 스키마부터 정수 단위와 환전 묶음별 원화 원가 저장"}
       },
       listHead: "그 밖의 시도", listSub: "상세 기록은 차례로 올리고 있습니다",
       list: {

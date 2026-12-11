@@ -38,6 +38,7 @@ SITE.en = {
   page: {
     // 상단 메뉴 5개 (휴대폰에서는 상단 바 아래에 가로 한 줄로 나옵니다)
     nav: {work:"Work", side:"Side projects", about:"About", activities:"Activities", credentials:"Credentials", contact:"Contact"},
+    tabs: {label: "Choose a view", acts: "Activities · Credentials", side: "Side projects"},   // tabs under the first screen (label is for screen readers)
     hero: {
       school: "Computer Education, Sungkyunkwan University · Entered 2024",
       // 학교 줄 끝 배지. 학점은 여기와 '이력' EDUCATION 줄, 두 곳에만 나옵니다
@@ -74,15 +75,15 @@ SITE.en = {
       statNote: "Commit counts reflect the default branches of {repos} GitHub repositories and include commits made by AI agents. AI work time is a conservative estimate from local Claude Code · Codex logs, excluding idle gaps longer than 15 minutes.",
       less: "Less", more: "More", commitsOn: "{date} · {n} commits",
       flow: [
-        {k: "SEP · PROTOTYPE", t: "Putting ideas straight on screen", p: "I started by turning rough ideas into single-page Claude artifacts to test whether they felt worth building.", chips: ["COMMET year-end letter", "handchord"]},
-        {k: "OCT · DELEGATE", t: "Splitting work across AIs", p: "As the projects grew, I broke work into tickets across Claude Code, Codex and Antigravity, focusing on reviewing and approving the output.", chips: ["FIGHTSHOOT", "Live A Life", "HELLCORD"]},
-        {k: "NOV · SHIP & OPERATE", t: "Shipping and operating", p: "That workflow led to an App Store launch and a live web service, alongside a shared-memory setup so every AI works from the same context.", chips: ["SWIRLD", "Who Was I to You This Year", "Orca + vault"]}
+        {k: "01 · PROTOTYPE", t: "Putting ideas straight on screen", p: "I started by turning rough ideas into single-page Claude artifacts to test whether they felt worth building.", chips: ["COMMET year-end letter", "handchord"]},
+        {k: "02 · DELEGATE", t: "Splitting work across AIs", p: "As the projects grew, I broke work into tickets across Claude Code, Codex and Antigravity, focusing on reviewing and approving the output.", chips: ["FIGHTSHOOT", "Live A Life", "HELLCORD"]},
+        {k: "03 · SHIP & OPERATE", t: "Shipping and operating", p: "That workflow led to an App Store launch and a live web service, alongside a shared-memory setup so every AI works from the same context.", chips: ["SWIRLD", "Who Was I to You This Year", "Orca + vault"]}
       ],
       cardsHead: "Featured projects", cardsSub: "Projects with a full record of where they got stuck and how I worked through it",
       labels: {why: "WHY", meai: "ME vs AI", stuck: "STUCK → FIX", me: "Me:", ai: "AI:", go: "Read the full record"},
       cards: {
-        "cafe-menubook-redesign": {meta: "DEC · Web UI/UX · Handed off", what: "Reverse-engineered and redesigned a local specialty cafe's QR menu, then delivered an AI-ready handoff pack adopted in live stores.", why: "I wanted to close the gap between the cafe's calm space and its QR menu - and verify compatibility in an isolated sandbox without touching live ops.", me: "read-only guardrails · IA & glass ticket design · AI handoff strategy", ai: "public analysis · Figma/React prototype · sandbox verification", stuck: "11 EventSource listeners stalled in sandbox testing, and the owner added a new staff login hub mid-proposal", fix: "switched to a single Firebase SDK connection and pivoted to a 1-page brief + AI-ready design pack"},
-        swirld: {meta: "NOV · iOS · Web app", what: "A multi-currency budget app planned for exchange students and released on the App Store.", why: "I wanted to track spending across currencies at the exact rates I exchanged at.", me: "problem definition · money storage rules · release QA", ai: "app implementation", stuck: "Today's rate distorts the won cost of 300 spent from 3,000 koruna", fix: "stored integer units and each batch's won cost from the first schema"}
+        "cafe-menubook-redesign": {meta: "Web UI/UX · Handed off", what: "Reverse-engineered and redesigned a local specialty cafe's QR menu, then delivered an AI-ready handoff pack adopted in live stores.", why: "I wanted to close the gap between the cafe's calm space and its QR menu - and verify compatibility in an isolated sandbox without touching live ops.", me: "read-only guardrails · IA & glass ticket design · AI handoff strategy", ai: "public analysis · Figma/React prototype · sandbox verification", stuck: "11 EventSource listeners stalled in sandbox testing, and the owner added a new staff login hub mid-proposal", fix: "switched to a single Firebase SDK connection and pivoted to a 1-page brief + AI-ready design pack"},
+        swirld: {meta: "iOS · Web app", what: "A multi-currency budget app planned for exchange students and released on the App Store.", why: "I wanted to track spending across currencies at the exact rates I exchanged at.", me: "problem definition · money storage rules · release QA", ai: "app implementation", stuck: "Today's rate distorts the won cost of 300 spent from 3,000 koruna", fix: "stored integer units and each batch's won cost from the first schema"}
       },
       listHead: "Other experiments", listSub: "Detailed records are being added one by one",
       list: {

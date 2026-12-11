@@ -57,7 +57,8 @@ for (const lang of ["ko", "en"]) {
       await page.waitForTimeout(350);
     }
     if (vp.tag === "desk") {
-      const txt = await page.evaluate(() => ["activities", "side", "credentials"]
+      // 사이드 프로젝트는 다른 탭(숨김)에 있어 innerText 가 줄바꿈 없이 나오므로, 글을 뽑을 때만 두 탭을 모두 펼침
+      const txt = await page.evaluate(() => (document.querySelectorAll(".mpanel").forEach((p) => { p.hidden = false; }), ["activities", "side", "credentials"])
         .map((id) => `##### #${id}\n` + ((document.getElementById(id) || {}).innerText || "")).join("\n\n"));
       fs.writeFileSync(path.join(out, `main_${lang}.txt`), txt);
     }

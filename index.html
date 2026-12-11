@@ -179,11 +179,18 @@
   /* ---- 첫 화면 위로 올라오는 둥근 판과 섹션 ---- */
   /* 다음 장은 붙잡힌 첫 화면 위로 이어 올라옵니다. 그 무렵 첫 화면은 이미 흰색이라 경계가 보이지 않음 */
   .sheet{position:relative;margin-top:-100svh}
-  .sheet > section{background:var(--paper)}
+  .sheet > section,.mpanel > section{background:var(--paper)}
   section{padding-block:88px}
   section.tint{background:var(--soft)}
-  /* 첫 화면 아래쪽에서 활동 기록 제목이 바로 보이도록 위 여백만 조금 줄임 */
-  #activities{padding-top:64px}
+  /* 첫 화면 바로 아래 탭: [활동 · 이력] / [사이드 프로젝트]. 연락처는 탭 밖이라 늘 보임. 모양은 상세의 요약 · 상세 기록 토글(.dmode)을 키운 것 */
+  .mtabs-bar{background:var(--paper);padding-top:48px}
+  .mtabs{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+  .mtabs button{border:0;background:none;cursor:pointer;padding:9px 20px;border-radius:999px;font:700 15px/1.2 var(--sans);color:var(--muted);transition:background .2s,color .2s}
+  .mtabs button:hover{color:var(--ink)}
+  .mtabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+  .mtabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* 탭 바로 아래 첫 섹션은 위 여백을 줄여 제목이 탭에 붙어 보이게 */
+  .mpanel > section:first-child{padding-top:48px}
   .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
   .shead h2{font-size:clamp(26px,3vw,34px);font-weight:800}
   .shead .count{font:800 clamp(26px,3vw,34px)/1.25 var(--display);color:var(--accent-text);margin-left:10px}
@@ -1051,6 +1058,19 @@
 
     <!-- 첫 화면 다음에 이어지는 판. 아래 섹션은 모두 이 안에 있습니다 -->
     <div class="sheet">
+      <!-- ── 탭: 첫 화면 바로 아래에서 [활동 · 이력](#activities · #credentials) / [사이드 프로젝트](#side) 를 고름. 기본은 활동 · 이력.
+           글자는 ko.js / en.js 의 page.tabs. #activities · #credentials · #side 로 가는 링크(메뉴 · 버튼 · 상세의 '뒤로')는 그 구역이 든 탭을 먼저 엶 (setTab)
+           연락처(.contact-sec)는 탭 밖이라 두 탭 모두에서 보임 ── -->
+      <div class="mtabs-bar" id="mtabs-bar">
+        <div class="wrap">
+          <div class="mtabs" role="tablist" aria-label="보기 선택">
+            <button type="button" role="tab" id="tab-acts" data-tab="acts" aria-controls="panel-acts" aria-selected="true" data-t="tabs.acts">활동 · 이력</button>
+            <button type="button" role="tab" id="tab-side" data-tab="side" aria-controls="panel-side" aria-selected="false" tabindex="-1" data-t="tabs.side">사이드 프로젝트</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mpanel" id="panel-acts" role="tabpanel" data-tab="acts" aria-labelledby="tab-acts">
       <!-- ── 활동 기록 (ACTIVITY ARCHIVE): 첫 장. 접힌 상태는 대표 활동(common.js 의 archiveReps), 버튼으로 구분마다 한 칸씩 나머지를 펼침 ──
            SELECTED WORK(#work: 프로젝트 · 대표 활동 카드)와 소개(#about)는 첫 화면에서 뺐습니다. 그리는 코드 · 데이터 · 스타일은 남아 있음 (docs/DESIGN_SYSTEM.md) -->
       <section id="activities">
@@ -1063,6 +1083,19 @@
         </div>
       </section>
 
+      <!-- ── 이력 (RECORDS): EDUCATION · LANGUAGE · CERTIFICATION · SCHOLARSHIP · VOLUNTEER 다섯 줄
+           (common.js 의 tiles · certGroups · awards · volunteerLog) ── -->
+      <section id="credentials" class="tint">
+        <div class="wrap">
+          <p class="st-kicker" data-t="credentials.kicker">RECORDS</p>
+          <div class="shead"><h2 data-t="credentials.title">이력</h2></div>
+          <p class="sdesc" data-t="credentials.description"></p>
+          <div class="recs" id="creds"></div>
+        </div>
+      </section>
+      </div>
+
+      <div class="mpanel" id="panel-side" role="tabpanel" data-tab="side" aria-labelledby="tab-side" hidden>
       <!-- ── 사이드 프로젝트: 통계 · 흐름 3단 · 대표 카드 · 한 줄 목록 · AI 도구 · 빌드 로그. renderSide() 가 그림. 규칙은 docs/SIDE_PROJECTS.md ── -->
       <section id="side" class="tint">
         <div class="wrap">
@@ -1072,17 +1105,7 @@
           <div id="side-root"></div>
         </div>
       </section>
-
-      <!-- ── 이력 (RECORDS): EDUCATION · LANGUAGE · CERTIFICATION · SCHOLARSHIP · VOLUNTEER 다섯 줄
-           (common.js 의 tiles · certGroups · awards · volunteerLog) ── -->
-      <section id="credentials">
-        <div class="wrap">
-          <p class="st-kicker" data-t="credentials.kicker">RECORDS</p>
-          <div class="shead"><h2 data-t="credentials.title">이력</h2></div>
-          <p class="sdesc" data-t="credentials.description"></p>
-          <div class="recs" id="creds"></div>
-        </div>
-      </section>
+      </div>
 
       <!-- ── 연락처 (검은 카드) ─────────────────────────────────────
            메일 · 전화 · 블로그 주소는 href="..." 와 화면에 보이는 글자,
@@ -1131,9 +1154,9 @@
     <p class="num" data-t="footer.updated" hidden></p>
   </div>
 </footer>
-<script src="content/common.js?v=1796310556"></script>
-<script src="content/ko.js?v=1796310556"></script>
-<script src="content/en.js?v=1796310556"></script>
+<script src="content/common.js?v=1797001528"></script>
+<script src="content/ko.js?v=1797001528"></script>
+<script src="content/en.js?v=1797001528"></script>
 <script>
 (function(){
   "use strict";
@@ -2640,6 +2663,28 @@
   }
   var LEGACY_IDS = {odyvice:"audivice", premed:"freemed"};
 
+  // 첫 화면 아래 탭 ([활동 · 이력] / [사이드 프로젝트]). 탭은 주소(#)를 바꾸지 않고, 상세에 다녀와도 열려 있던 탭이 그대로 남음
+  var mainTab = "acts";
+  function tabOf(node){
+    var p = node && node.closest ? node.closest(".mpanel[data-tab]") : null;
+    return p ? p.getAttribute("data-tab") : null;
+  }
+  function setTab(name, focus){
+    var tabs = document.querySelectorAll('.mtabs [role="tab"]');
+    if(!tabs.length) return;
+    mainTab = name;
+    for(var i=0;i<tabs.length;i++){
+      var on = tabs[i].getAttribute("data-tab") === name;
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[i].tabIndex = on ? 0 : -1;
+      if(on && focus) tabs[i].focus();
+    }
+    var ps = document.querySelectorAll(".mpanel[data-tab]");
+    for(var j=0;j<ps.length;j++) ps[j].hidden = ps[j].getAttribute("data-tab") !== name;
+  }
+  // 어떤 구역으로 가기 전에 그 구역이 든 탭을 엶 (메뉴 · '활동 보기' 버튼 · 상세의 '뒤로' · 주소로 바로 들어온 #side 등)
+  function openTabFor(node){ var t = tabOf(node); if(t && t !== mainTab) setTab(t); }
+
   function route(){
     var id = currentDetailId();
     var listV = document.getElementById("list-view");
@@ -2663,7 +2708,7 @@
       var h = (location.hash || "").replace("#","");
       if(h){
         var target = document.getElementById(h);
-        if(target){ target.scrollIntoView(); return; }
+        if(target){ openTabFor(target); target.scrollIntoView(); return; }
       }
       if(wasDetail) window.scrollTo(0, listScroll);
     }
@@ -2694,6 +2739,8 @@
       });
     }
     document.documentElement.lang = lang === "ko" ? "ko" : "en";
+    var tl = document.querySelector(".mtabs"), tlLabel = pick(L().page, "tabs.label");   // 탭 묶음의 화면 읽기용 이름
+    if(tl && tlLabel) tl.setAttribute("aria-label", tlLabel);
     // CV 버튼은 지금 언어의 PDF, 옆 작은 링크는 다른 언어의 PDF (common.js 의 cv)
     var other = lang === "ko" ? "en" : "ko";
     [["cv-main", lang], ["cv-alt", other]].forEach(function(p){
@@ -2858,13 +2905,43 @@
     renderArchive();
     if(!tlOpen) document.getElementById("activities").scrollIntoView();
   });
-  // 상세 링크를 누른 곳(대표 작업 / 활동 기록)을 기억해 두었다가 상세 맨 위 '뒤로' 링크에 씁니다
+  // 상세 링크를 누른 곳(사이드 프로젝트 / 활동 기록)을 기억해 두었다가 상세 맨 위 '뒤로' 링크에 씁니다
   document.addEventListener("click", function(e){
     var l = e.target.closest && e.target.closest('a[href^="#a/"]');
     if(!l) return;
     var sec = l.closest("#list-view section");
     if(sec && (sec.id === "side" || sec.id === "activities")) cameFrom = sec.id;
   });
+  // 탭: 누르기 · 화살표 키(← → Home End)
+  var tabList = document.querySelector(".mtabs");
+  if(tabList){
+    tabList.addEventListener("click", function(e){
+      var b = e.target.closest && e.target.closest('[role="tab"]');
+      if(!b) return;
+      setTab(b.getAttribute("data-tab"));
+      // 아래로 내려와 탭이 가려져 있었다면, 바뀐 내용의 처음(탭 자리)으로 올라감
+      var bar = document.getElementById("mtabs-bar"), hdr = document.querySelector("header.bar");
+      if(bar && bar.getBoundingClientRect().top < (hdr ? Math.max(0, hdr.getBoundingClientRect().bottom) : 0)) bar.scrollIntoView();
+    });
+    tabList.addEventListener("keydown", function(e){
+      var tabs = Array.prototype.slice.call(tabList.querySelectorAll('[role="tab"]'));
+      var i = tabs.indexOf(document.activeElement);
+      if(i < 0) return;
+      var n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+      if(n === null) return;
+      e.preventDefault();
+      n = (n + tabs.length) % tabs.length;
+      setTab(tabs[n].getAttribute("data-tab"), true);
+    });
+  }
+  // 이미 같은 주소(#side 등)일 때 다시 눌러도 맞는 탭이 열리도록: 브라우저가 그 자리로 스크롤하기 전에 탭부터 엶
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var h = a.getAttribute("href").slice(1);
+    if(!h || h.indexOf("a/") === 0) return;
+    openTabFor(document.getElementById(h));
+  }, true);
   window.addEventListener("hashchange", route);
 
   // 첫 접속 애니메이션: 배경이 천천히 밝아지고, 이름이 한 자씩 솟음 (목록 화면으로 들어올 때 한 번, '동작 줄이기' 설정이면 생략)
