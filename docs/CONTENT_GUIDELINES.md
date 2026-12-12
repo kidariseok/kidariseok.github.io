@@ -30,7 +30,7 @@
 
 | 파일 | 담는 것 | 활동 관련 항목 |
 | --- | --- | --- |
-| `content/common.js` | 언어와 상관없는 값 | `activities`(id · 날짜 · 구분) · `photos` · `decks` · `projects` · `featured` · `archiveReps` |
+| `content/common.js` | 언어와 상관없는 값 | `activities`(id · 날짜 · 구분) · `photos` · `decks` · `archiveReps` · `projects` · `featured`(뒤 둘은 화면에 없는 보관 데이터) |
 | `content/ko.js` | 한국어 글자 | `activities[id]` |
 | `content/en.js` | 영어 글자 | `activities[id]` (ko.js 와 같은 모양) |
 | `img/` · `video/` | 사진 · 슬라이드(.webp) · 영상(.mp4) | 8장 |
@@ -76,7 +76,7 @@
 | 목차 | 자동 생성 | 자동 생성 | 없음 |
 | 본문 분량 (한국어, 공백 포함) | 2,000–5,000자 | 1,300–8,000자 | 300–1,200자 |
 | 자료 | 영상 또는 발표자료 중 하나 이상 | 사진 · 발표자료 · 이수증 등 있는 대로 | 있으면 표지 · 사진 |
-| 메인 노출 | `projects` (프로젝트 카드) | 필요하면 `featured` 또는 `archiveReps` | 활동 기록 목록 |
+| 메인 노출 | 필요하면 `archiveReps` | 필요하면 `archiveReps` | 활동 기록 목록 |
 | 기존 예 | `line4`, `goormthon` | `freemed`, `ktng-overseas`, `realthon`, `gdsc`, `edutech-expo`, `trade-ai`, `ba-dive`, `future-tech`, `intl-publication`, `creverse`, `dreamon` | `audivice`, `worldvision`, `likelion12`, `icists`, `ched`, `speech-mentors`, `s-global` |
 
 **의도적으로 다른 것과 통일해야 하는 것**
@@ -123,7 +123,7 @@
 | `short` | ○ | 70자 / 120자 이하 | 목록용 한 줄. 없으면 `summary` 를 씁니다 |
 | `panel` | ● (유형 B · C) | 5.3 | 상세 요약 패널, 활동 기록 목록의 설명(`panel.role`) |
 | `proj` | ● (유형 A) | 5.4 | 프로젝트 카드, 상세 요약 패널 |
-| `card` | `featured` 일 때 ● | 5.5 | 대표 활동 카드 |
+| `card` | `featured` 일 때 ● | 5.5 | 대표 활동 카드 (지금 화면에 없음 · 보관) |
 | `vid` | 영상이 있을 때 ● | 5.6 | 영상 구역의 설명 |
 | `deck` | 발표자료가 있을 때 ● | 5.7 | 발표자료 구역 |
 | `photosTitle` | | 12자 / 25자 이하 | 사진 줄 제목을 '현장 사진' 대신 바꿀 때 (예: '교내 기사 화면 캡처') |
@@ -189,7 +189,7 @@ panel: {
 
 ### 5.4 프로젝트 — `proj`
 
-유형 A 에서 `panel` 대신 씁니다. 메인 화면의 프로젝트 카드와 상세 요약 패널이 같은 값을 씁니다. [확인]
+유형 A 에서 `panel` 대신 씁니다. 상세 요약 패널이 이 값을 씁니다(메인 화면의 프로젝트 카드는 지금 화면에 없음). [확인]
 
 ```js
 proj: {
@@ -227,7 +227,7 @@ proj: {
 
 ### 5.5 대표 활동 카드 — `card`
 
-`common.js` 의 `featured` 에 든 활동만 필요합니다. [확인]
+`common.js` 의 `featured` 에 든 활동만 필요합니다. 이 카드는 지금 화면에 없고 데이터만 보관합니다. [확인]
 
 ```js
 card: {what:"GDSC가 GDG on Campus로 바뀌며 끊긴 연사 네트워크를 여러 섭외 경로로 다시 만들었습니다.", role:"Core · 인사총괄 · 월간 IT 세미나 연사 섭외", resultLabel:"운영 결과 · 산출물", result:"하반기 세미나 연사 섭외 대부분 · 회당 약 20–30명 참석 · 섭외 양식 한·영 문서화"}
@@ -592,13 +592,11 @@ decks: { line4: {file:"line4_slide_", count:15} }
 
 | 자리 | `common.js` | 개수 | 조건 | 같이 고칠 것 |
 | --- | --- | --- | --- | --- |
-| 프로젝트 카드 | `projects` | 지금 2개. 늘릴 수 있음 | 유형 A (`proj` + 영상 또는 포스터) | 순서대로 좌우가 번갈아 나옵니다 |
-| 대표 활동 카드 | `featured` | **4개 고정** | `card` + 표지 사진 | `ko/en.js` `page.work.featuredSub` (네 활동을 한 줄로 요약한 글) |
-| 활동 기록의 대표 카드 | `archiveReps` | **구분마다 1개** | `projects` · `featured` 와 겹치지 않을 것 | — |
+| 활동 기록의 대표 카드 | `archiveReps` | **구분마다 1개** | 사이드 프로젝트 카드(`side.cards`)와 겹치지 않을 것 | — |
 
-- [확인] `featured` 는 4개로 설계되어 있습니다(넓은 화면 2×2, 휴대폰 2×2). 하나를 넣으면 하나를 뺍니다.
-- [신규] 새 활동을 대표로 올릴지는 작성자가 정합니다. **요청이 없으면 `projects` · `featured` · `archiveReps` 를 바꾸지 않습니다.**
+- [확인] 프로젝트 카드(`projects` + `proj`)와 대표 활동 카드(`featured` + `card`)는 첫 화면을 줄이면서 화면에서 뺐습니다. 데이터와 그리는 코드는 남아 있습니다.
+- [신규] 새 활동을 대표로 올릴지는 작성자가 정합니다. **요청이 없으면 `archiveReps` 를 바꾸지 않습니다.**
 - 자동으로 바뀌는 것: 활동 기록 제목 옆 전체 개수, 구분별 개수, '전체 활동 N개 보기' 버튼, 이전/다음 활동.
-- 자동으로 바뀌지 않는 것: `README.md` 의 '대외활동 N건' 등 숫자, `featuredSub` 문구, 소개(ABOUT) 문장 속 숫자.
+- 자동으로 바뀌지 않는 것: `README.md` 의 '대외활동 N건' 등 숫자.
 - 봉사 시간이 늘었으면 `common.js` `volunteerLog.records` 에 줄을 더하고 `issued` 를 고칩니다(합계는 자동 계산). 새 기관 · 활동명이면 `ko/en.js` `volunteerLog` 의 `orgs` · `titles` · `fields` 에 이름을 넣습니다.
 - 자격증 · 어학 · 장학은 활동이 아닙니다. `common.js` 의 `certGroups` · `awards` 와 `ko/en.js` 의 `certs` · `awards` 에 넣습니다.

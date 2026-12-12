@@ -12,7 +12,7 @@
    · activities 는 날짜가 늦은 것부터 위에서 아래로 적습니다.
    · tiles 는 숫자 모음입니다. '이력' 섹션(학점 · 국제학교 · 봉사)이 여기 값을 씁니다. "auto" 는 자동 계산(봉사시간).
      첫 화면에는 숫자 상자를 두지 않고, 숫자는 맥락이 있는 곳에서 보여 줍니다 (후원 금액 → RE:ALThon 카드, 나머지 → 이력).
-   · featured 는 'SELECTED WORK'의 '대표 활동' 검은 카드로 보여 줄 activities 의 id 4개입니다 (사진이 있으면 카드 오른쪽에 나옴).
+   · 첫 화면의 대표 활동은 archiveReps 입니다. featured · projects 는 지금 화면에 없는 보관 데이터입니다.
    · 상세 페이지 맨 위 요약 패널의 글자는 ko.js / en.js 활동의 panel (프로젝트는 proj) 에 있습니다.
    · 새 활동을 추가하는 전체 순서 · 사진 규격 · 글 쓰는 기준은 docs/ 폴더의 문서에 있습니다
      (docs/NEW_ACTIVITY_CHECKLIST.md 부터). 고친 뒤에는 node tools/check-content.mjs 로 확인하고,
@@ -24,11 +24,11 @@ SITE.common = {
   // 첫 화면 'CV 다운로드' 버튼이 받는 PDF (cv/ 폴더). CV를 고치면 같은 이름으로 덮어쓰세요
   cv: {ko: "cv/Jinseok_Oh_CV_KO.pdf", en: "cv/Jinseok_Oh_CV_EN.pdf"},
   featured: ["realthon", "gdsc", "ktng-overseas", "edutech-expo"],
-  // 'SELECTED WORK'의 '프로젝트' 카드로 보여 줄 개발 프로젝트의 activities id (순서대로). 카드 · 상세 요약 패널의 글자는 ko/en.js 의 activities[id].proj
+  // featured(위) · projects(아래)는 지금 화면에 없는 보관 데이터 (SELECTED WORK 를 되살릴 때 씀). 상세 요약 패널은 여전히 ko/en.js 의 activities[id].proj 를 씁니다
   projects: ["line4", "goormthon"],
-  // '활동 기록(ACTIVITY ARCHIVE)'에서 구분마다 처음 한 장씩 보여 줄 대표 활동 (구분당 하나, 위 projects · featured 와 겹치지 않게).
-  // '전체 활동 20개 보기'를 누르면 각 구분 칸 아래로 나머지가 펼쳐집니다
-  archiveReps: ["trade-ai", "ched", "speech-mentors", "future-tech"],
+  // '활동 기록(ACTIVITY ARCHIVE)'에서 구분마다 처음 한 장씩 보여 줄 대표 활동 (구분당 하나, 사이드 프로젝트 카드는 제외).
+  // '전체 활동 보기'를 누르면 각 구분 칸 아래로 나머지가 펼쳐집니다
+  archiveReps: ["line4", "realthon", "ktng-overseas", "edutech-expo"],
   // 사이드 프로젝트(#side). 규칙(단계 · 상태 · 숫자 · 이미지): docs/SIDE_PROJECTS.md. 글자는 ko.js / en.js 의 page.side
   // · cards: 대표 카드(최대 4, activities 의 id · 상세 페이지 있음). status: live / prep / exp / paused · updated: 마지막 의미 있는 업데이트
   // · list: 한 줄 목록(상세 없음, key 로 page.side.list 글자와 연결). icon 이 "" 이면 이름 첫 글자
@@ -56,7 +56,7 @@ SITE.common = {
       dailyFrom: "2026-09-01", daily: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,16,50,12,19,0,14,0,2,10,12,18,5,0,0,0,2,2,16,1,6,54,35,3,8,1,0,76,54,59,27,46,55,31,41,22,14,45,13,63,4,1,57,21,36,28,13,13,0,2,35,27,37,9,19,33,24,26,17,13,0,0,0,5,0]}
   },
   // 활동 구분 4가지. 기준은 한 가지: '그 활동에서 내가 주로 한 일'.
-  // '활동 기록'의 칸이 이 순서대로 나옵니다 (projects · featured 에 든 활동은 칸 맨 아래에 이름만).
+  // '활동 기록'의 칸이 이 순서대로 나옵니다 (side.cards 에 든 활동은 칸 맨 아래에 이름만).
   // 이름은 ko.js / en.js 의 categories, 색은 index.html 의 .ax-이름
   categories: {
     project: {icon:"ic-code"},     // 프로젝트 · 해커톤: 무언가를 기획하거나 만든 활동

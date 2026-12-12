@@ -52,9 +52,9 @@
 
 메인 화면은 네 부분으로 되어 있습니다.
 
-`SELECTED WORK · ABOUT · ACTIVITY ARCHIVE · RECORDS`
+`ACTIVITY ARCHIVE · SIDE PROJECTS · RECORDS · CONTACT`
 
-대표 프로젝트와 활동을 먼저 보여 주고, 전체 활동은 '활동 기록'에서 **그 활동에서 제가 주로 한 일**을 기준으로 네 가지로 나누어 볼 수 있습니다.
+'활동 기록'은 구분마다 대표 활동 하나를 먼저 보여 주고, 전체 활동은 **그 활동에서 제가 주로 한 일**을 기준으로 네 가지로 나누어 펼쳐 볼 수 있습니다.
 
 `프로젝트 · 해커톤` · `커뮤니티 · 운영` · `교육 · 봉사` · `학습 · 탐색`
 
@@ -120,8 +120,7 @@ Vercel로 배포하고 있습니다.
 | 한국어 문장        | `content/ko.js`                   |
 | 영어 문장         | `content/en.js`                   |
 | 활동 추가 및 기본 정보 | `content/common.js`               |
-| 대표 프로젝트       | `content/common.js` → `projects`  |
-| 대표 활동         | `content/common.js` → `featured`  |
+| 대표 활동 (구분당 하나) | `content/common.js` → `archiveReps` |
 | 활동 구분         | `content/common.js` → `categories` (활동마다 `category`) |
 | 이력의 숫자        | `content/common.js` → `tiles` · `certGroups` · `volunteerLog` |
 | CV PDF        | `cv/` 폴더의 파일을 같은 이름으로 덮어쓰기 (주소는 `content/common.js` → `cv`) |
