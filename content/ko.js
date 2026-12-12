@@ -72,18 +72,6 @@ SITE.ko = {
     side: {
       kicker: "SIDE PROJECTS",
       title: "사이드 프로젝트",
-      desc: "2026년 가을, AI 에이전트와 팀처럼 일하며 만든 작업들입니다. 기획과 결정, 검수는 제가 책임지고 구현은 에이전트에게 맡겼습니다. 출시까지 이어진 것도 있고 도중에 멈춘 시도도 있는데, 멈춘 작업은 그 이유까지 함께 적었습니다.",
-      statHead: "ACTIVITY",
-      statRange: "첫 커밋 이후 {span}일 ({from} – {updated})",
-      stat: {commits: "커밋 · 저장소 {repos}개", days: "커밋한 날", hours: "{month} 작업일 기준 하루 평균 AI 작업", tools: "직접 써 본 AI 도구"},
-      unitDays: "/{span}일", unitHours: "h", unitTools: "개",
-      statNote: "커밋 수는 GitHub 저장소 {repos}개의 기본 브랜치 기준이며, AI 에이전트가 남긴 커밋을 포함합니다. AI 작업 시간은 Claude Code · Codex 로컬 로그에서 15분 이상 비어 있는 구간을 제외해 계산한 최소치입니다.",
-      less: "적음", more: "많음", commitsOn: "{date} · {n}커밋",
-      flow: [
-        {k: "01 · PROTOTYPE", t: "아이디어 바로 띄워 보기", p: "처음에는 떠오른 아이디어를 Claude 아티팩트로 한 장짜리 화면에 바로 띄워 보며 가능성을 확인했습니다.", chips: ["COMMET 연말 편지", "handchord"]},
-        {k: "02 · DELEGATE", t: "여러 AI에게 일 나누기", p: "만들고 싶은 규모가 커지자 일을 티켓 단위로 쪼개 Claude Code · Codex · Antigravity에 나눠 맡기고, 결과 승인에 집중했습니다.", chips: ["FIGHTSHOOT", "Live A Life", "HELLCORD"]},
-        {k: "03 · SHIP & OPERATE", t: "출시하고 운영하기", p: "그 흐름이 App Store 출시와 서비스 배포로 이어졌고, 여러 AI가 같은 기억을 읽고 움직이는 운영 체계까지 갖추게 됐습니다.", chips: ["SWIRLD", "올해 저는 당신에게", "Orca + 볼트"]}
-      ],
       cardsHead: "대표 프로젝트", cardsSub: "막힌 지점과 해결 과정을 상세 기록으로 남겼습니다",
       labels: {why: "WHY", meai: "ME vs AI", stuck: "STUCK → FIX", me: "나:", ai: "AI:", go: "상세 기록 보기"},
       cards: {

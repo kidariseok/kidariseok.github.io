@@ -67,18 +67,6 @@ SITE.en = {
     side: {
       kicker: "SIDE PROJECTS",
       title: "Side projects",
-      desc: "Projects I created in autumn 2026 by working with AI agents like teammates. I handled the planning, decisions and final review, while the agents wrote the code. Some shipped and others stopped mid-way - where a project stopped, I recorded why.",
-      statHead: "ACTIVITY",
-      statRange: "{span} days since the first commit ({from} – {updated})",
-      stat: {commits: "commits · {repos} repos", days: "days with commits", hours: "avg. daily AI work on active days ({month})", tools: "AI tools used hands-on"},
-      unitDays: "/{span}", unitHours: "h", unitTools: "",
-      statNote: "Commit counts reflect the default branches of {repos} GitHub repositories and include commits made by AI agents. AI work time is a conservative estimate from local Claude Code · Codex logs, excluding idle gaps longer than 15 minutes.",
-      less: "Less", more: "More", commitsOn: "{date} · {n} commits",
-      flow: [
-        {k: "01 · PROTOTYPE", t: "Putting ideas straight on screen", p: "I started by turning rough ideas into single-page Claude artifacts to test whether they felt worth building.", chips: ["COMMET year-end letter", "handchord"]},
-        {k: "02 · DELEGATE", t: "Splitting work across AIs", p: "As the projects grew, I broke work into tickets across Claude Code, Codex and Antigravity, focusing on reviewing and approving the output.", chips: ["FIGHTSHOOT", "Live A Life", "HELLCORD"]},
-        {k: "03 · SHIP & OPERATE", t: "Shipping and operating", p: "That workflow led to an App Store launch and a live web service, alongside a shared-memory setup so every AI works from the same context.", chips: ["SWIRLD", "Who Was I to You This Year", "Orca + vault"]}
-      ],
       cardsHead: "Featured projects", cardsSub: "Projects with a full record of where they got stuck and how I worked through it",
       labels: {why: "WHY", meai: "ME vs AI", stuck: "STUCK → FIX", me: "Me:", ai: "AI:", go: "Read the full record"},
       cards: {
