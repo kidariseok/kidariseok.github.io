@@ -353,29 +353,6 @@
 
   /* 사이드 프로젝트 (#side): renderSide() · 데이터 common.js 의 side · 규칙 docs/SIDE_PROJECTS.md */
   .sd-box{margin-top:20px;padding:26px 28px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
-  .sd-stats{display:flex;flex-wrap:wrap;gap:24px 44px;align-items:flex-end}
-  .sd-stats .sd-range{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-  .sd-stats .sd-range b{color:var(--ink);font-size:17px}
-  .sd-nums{flex:1 1 420px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:20px 24px}
-  .sd-num{display:flex;flex-direction:column;gap:4px;min-width:0}
-  .sd-num b{font:800 32px/1.05 var(--display);color:var(--ink);letter-spacing:-.02em}
-  .sd-num b em{font-style:normal;font-size:16px;color:var(--accent-text);margin-left:3px}
-  .sd-num span{font-size:13px;color:var(--muted);line-height:1.5}
-  .sd-heat-wrap{display:flex;flex-direction:column;gap:8px;max-width:100%;overflow-x:auto}
-  .sd-heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:4px}
-  .sd-heat i{border-radius:3px;background:var(--tile)}
-  .sd-heat i.l1{background:var(--accent-soft)} .sd-heat i.l2{background:color-mix(in srgb,var(--accent) 55%,var(--tile))}
-  .sd-heat i.l3{background:var(--accent)} .sd-heat i.l4{background:var(--accent-text)} .sd-heat i.no{background:transparent}
-  .sd-legend{display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:11.5px;color:var(--muted)}
-  .sd-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
-  .sd-note{flex:1 1 100%;margin:0;font-size:12.5px;color:var(--muted)}
-  .sd-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px 28px}
-  .sd-step{position:relative;padding-top:26px;display:flex;flex-direction:column;gap:8px;min-width:0}
-  .sd-step::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px;background:var(--accent)}
-  .sd-step::after{content:"";position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper)}
-  .sd-step small{font:800 13px var(--display);letter-spacing:.08em;color:var(--accent-text)}
-  .sd-step b{color:var(--ink);font-size:18px}
-  .sd-step p{color:var(--text);font-size:14.5px;line-height:1.7}
   .sd-chips{display:flex;flex-wrap:wrap;gap:6px}
   .sd-chip{padding:3px 10px;border-radius:999px;background:var(--tile);border:1px solid var(--line);color:var(--ink);font-size:12.5px;font-weight:700}
   .sd-st{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
@@ -1104,7 +1081,6 @@
         <div class="wrap">
           <p class="st-kicker" data-t="side.kicker">SIDE PROJECTS</p>
           <div class="shead"><h2 data-t="side.title"></h2></div>
-          <p class="sdesc" data-t="side.desc"></p>
           <div id="side-root"></div>
         </div>
       </section>
@@ -1157,9 +1133,9 @@
     <p class="num" data-t="footer.updated" hidden></p>
   </div>
 </footer>
-<script src="content/common.js?v=1797001528"></script>
-<script src="content/ko.js?v=1797001528"></script>
-<script src="content/en.js?v=1797001528"></script>
+<script src="content/common.js?v=1797047286"></script>
+<script src="content/ko.js?v=1797047286"></script>
+<script src="content/en.js?v=1797047286"></script>
 <script>
 (function(){
   "use strict";
@@ -2763,7 +2739,7 @@
   }
   function sdStatus(st){ return el("span","sd-st " + st + (st === "live" ? " ax-edu" : ""), L().page.side.status[st] || st); }
   function sdSub(box, h, sub){
-    var w = el("div","wsub"); w.style.marginTop = "56px";
+    var w = el("div","wsub"); w.style.marginTop = box.firstChild ? "56px" : "0";
     w.appendChild(el("h3", null, h)); w.appendChild(el("span", null, sub)); box.appendChild(w);
   }
   function sdDate(d){ var p = d.split("-"); return lang === "ko" ? p[1] + "." + p[2] : Number(p[2]) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(p[1]) - 1]; }
@@ -2771,45 +2747,7 @@
     var root = document.getElementById("side-root");
     if(!root) return;
     root.textContent = "";
-    var P = L().page.side, st = SIDE.stats;
-    // 1. 통계 + 잔디
-    if(st){
-      var vals = {span: st.span, from: st.from.replace(/-/g, "."), updated: st.updated.replace(/-/g, "."), repos: st.repos, month: lang === "ko" ? Number(st.avgMonth.slice(5)) + "월" : ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(st.avgMonth.slice(5)) - 1]};
-      var box = el("div","sd-box sd-stats");
-      var r = el("div","sd-range"); r.appendChild(el("span","st-kicker", P.statHead)); r.appendChild(el("b", null, fill(P.statRange, vals))); box.appendChild(r);
-      var nums = el("div","sd-nums");
-      [[st.commits.toLocaleString("en-US"), "", P.stat.commits], [st.days, fill(P.unitDays, vals), P.stat.days], [st.avgHours, P.unitHours, P.stat.hours], [(SIDE.tools || []).length, P.unitTools, P.stat.tools]].forEach(function(n){
-        var d = el("div","sd-num"), b = el("b", null, String(n[0]));
-        if(n[1]) b.appendChild(el("em", null, n[1]));
-        d.appendChild(b); d.appendChild(el("span", null, fill(n[2], vals))); nums.appendChild(d);
-      });
-      box.appendChild(nums);
-      var hw = el("div","sd-heat-wrap"), heat = el("div","sd-heat");
-      heat.setAttribute("role","img");
-      heat.setAttribute("aria-label", fill(P.stat.commits, vals) + " " + st.commits);
-      var start = new Date(st.dailyFrom + "T00:00:00"), pad = (start.getDay() + 6) % 7;
-      for(var k = 0; k < pad; k++) heat.appendChild(el("i","no"));
-      st.daily.forEach(function(c, i){
-        var d = new Date(start); d.setDate(start.getDate() + i);
-        var cell = el("i", c === 0 ? null : c < 10 ? "l1" : c < 25 ? "l2" : c < 50 ? "l3" : "l4");
-        cell.title = fill(P.commitsOn, {date: (d.getMonth() + 1) + "." + d.getDate(), n: c});
-        heat.appendChild(cell);
-      });
-      hw.appendChild(heat);
-      var lg = el("div","sd-legend"); lg.appendChild(document.createTextNode(P.less));
-      ["", "l1", "l2", "l3", "l4"].forEach(function(c){ var i = el("i", c); i.style.background = c ? "" : "var(--tile)"; var h = el("span","sd-heat"); h.style.display = "inline-flex"; h.appendChild(i); lg.appendChild(h); });
-      lg.appendChild(document.createTextNode(P.more)); hw.appendChild(lg);
-      box.appendChild(hw);
-      box.appendChild(el("p","sd-note", fill(P.statNote, vals)));
-      root.appendChild(box);
-    }
-    // 2. 흐름 3단
-    var fb = el("div","sd-box sd-flow");
-    (P.flow || []).forEach(function(f){
-      var s = el("div","sd-step"); s.appendChild(el("small", null, f.k)); s.appendChild(el("b", null, f.t)); s.appendChild(el("p", null, f.p));
-      var ch = el("div","sd-chips"); f.chips.forEach(function(c){ ch.appendChild(el("span","sd-chip", c)); }); s.appendChild(ch); fb.appendChild(s);
-    });
-    root.appendChild(fb);
+    var P = L().page.side;
     // 3. 대표 카드 (활동 · 상세 #a/id)
     if((SIDE.cards || []).length){
       sdSub(root, P.cardsHead, P.cardsSub);
