@@ -3,9 +3,11 @@
 메인 화면 `#side`(사이드 프로젝트) 영역을 **계속 이어 붙이기 위한 규칙**입니다. 새 프로젝트를 올리거나 상태 · 숫자를 바꿀 때 먼저 읽습니다.
 저장소 공통 규칙(`CLAUDE.md`: 블록 19종, 한·영 동시, `/add-activity`, `check-content`)은 그대로 따르고, 이 문서는 사이드 프로젝트에만 더해지는 규칙입니다.
 
-- 데이터 위치: `content/common.js` 의 `side`(카드 · 목록 · 로그 · 도구 · 통계 숫자), `content/ko.js`·`en.js` 의 `page.side`(문구). 대표 카드는 `activities` 의 활동 하나이며 상세 페이지는 `#a/id`.
+- 데이터 위치: `content/common.js` 의 `side`(카드 · 목록 · 핵심 스택), `content/ko.js`·`en.js` 의 `page.side`(문구 · 운영 원칙 · PIN 모달 문구). 대표 카드는 `activities` 의 활동 하나이며 상세 페이지는 `#a/id`.
 - 화면: `index.html` 의 `renderSide()` 하나가 그립니다. 스타일은 `.sd-*` (색은 토큰만).
-- 화면 구성(위에서 아래로): 대표 카드 → 그 밖의 시도(한 줄 목록) → AI 도구 → 빌드 로그. 소개 문단 · 통계 상자(숫자 4개 · 잔디) · 흐름 3단은 2026-12-12 에 화면에서 뺐습니다(너무 장황해서). `common.js` 의 `side.stats` 데이터와 `tools/side-stats.mjs` 는 남아 있지만 지금 화면은 읽지 않으므로 갱신하지 않아도 됩니다. 되살리려면 git 기록(`renderSide()` 의 통계 · 흐름 부분, `.sd-stats` `.sd-flow` CSS, `page.side.stat` · `flow` 문구)을 참고합니다.
+- 화면 구성(위에서 아래로, 2026-12-22 개편): 섹션 헤더 + `Recruiter PIN` 버튼 → 대표 프로젝트(플래그십 1 + 2열 카드, `한 줄 요약 · 핵심 판단 · 검증 결과`) → 그 밖의 프로젝트(한 줄 목록) → AI 운영 원칙(3열) & 핵심 스택 칩 1줄.
+- 비공개 영업비밀 열람(Recruiter PIN): `api/unlock.js` (Vercel Serverless)로 서버에서 PIN 검증 후 비공개 심층 패널을 반환합니다. 설정 방법은 [RECRUITER_PIN.md](RECRUITER_PIN.md) 참고.
+- 과거 제거 기록: 소개 문단 · 통계 상자 · 흐름 3단(2026-12-12 제거), 써 본 AI 도구 10개 패널 · 빌드 로그(2026-12-22 제거 — 요금제·생활 자동화 등 비전문적 인상을 줄이고 실무 운영 원칙으로 압축).
 
 ### 1. 단위와 이름
 - 프로젝트 하나 = 활동 하나(`activities`의 id). 구분(category)은 `project`. 공개 뒤 id는 바꾸지 않는다.

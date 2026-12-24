@@ -50,7 +50,7 @@ const PROJ_KEYS = ["name", "type", "what", "role", "roleLabel", "tools", "team",
 const GLANCE_KEYS = ["problem", "goal", "decision", "decisionLabel", "result", "resultLabel", "key", "note"];
 const CARD_KEYS = ["what", "role", "roleLabel", "result", "resultLabel"];
 const ACT_KEYS = ["title", "org", "summary", "short", "card", "panel", "proj", "glance", "brief", "vid", "deck", "photosTitle", "body"];
-const BRIEF_KEYS = ["headline", "metrics", "didLabel", "did", "lessonLabel", "lesson", "stepsLabel", "steps"];
+const BRIEF_KEYS = ["headline", "metrics", "didLabel", "did", "lessonLabel", "lesson", "stepsLabel", "steps", "ledgerLabel", "ledger", "proof"];
 const COMMON_ACT_KEYS = ["id", "start", "end", "dates", "noDate", "category", "notion", "video"];
 
 /* ---------- 파일 읽기 ---------- */
@@ -153,9 +153,9 @@ for (const a of C.activities) {
     if (t.brief) {
       Object.keys(t.brief).forEach((key) => { if (!BRIEF_KEYS.includes(key)) W(`${at}.brief: 알 수 없는 키 "${key}"`); });
       if (!t.brief.headline) E(`${at}.brief: headline 이 없습니다`);
-      if (!Array.isArray(t.brief.did) || !t.brief.did.length) E(`${at}.brief: did(구현 · 해결 사항) 목록이 필요합니다`);
+      if (!(Array.isArray(t.brief.did) && t.brief.did.length) && !(Array.isArray(t.brief.ledger) && t.brief.ledger.length)) E(`${at}.brief: did 또는 ledger(결정 원장) 목록이 필요합니다`);
       if (!t.brief.lesson) W(`${at}.brief: lesson(얻은 교훈)이 비어 있습니다`);
-      if (!Array.isArray(t.brief.steps) || !t.brief.steps.length) W(`${at}.brief: steps(스토리라인) 목록이 비어 있습니다`);
+      if (!(Array.isArray(t.brief.steps) && t.brief.steps.length) && !(Array.isArray(t.brief.ledger) && t.brief.ledger.length)) W(`${at}.brief: steps 또는 ledger 목록이 비어 있습니다`);
     }
     checkBody(at, t.body || []);
     scanTbd(at, t);
@@ -280,12 +280,12 @@ const usedImages = new Set(["hero"]);   // hero.webp 는 index.html 의 og:image
       if (!ids.includes(c.id)) E(`${at}.${w}: activities 에 없는 id 입니다 (대표 카드는 상세 페이지가 있어야 함)`);
       if (!STATUS.includes(c.status)) E(`${at}.${w}: status "${c.status}" (live / prep / exp / paused 중 하나)`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(c.updated || "")) E(`${at}.${w}: updated 를 YYYY-MM-DD 로 적습니다`);
-      if ((c.shots || []).length < 2) W(`${at}.${w}: 실제 화면(shots)은 2장 이상 (docs/SIDE_PROJECTS.md 2장)`);
+      if (!(c.kpis || []).length && !c.visual && (c.shots || []).length < 2) W(`${at}.${w}: 실제 화면(shots) 2장 이상 또는 visual/kpis 가 필요합니다`);
       useImg(c.icon, w + ".icon"); (c.shots || []).forEach((n) => useImg(n, w + ".shots"));
       for (const [lc, P] of [["ko", kp], ["en", ep]]) {
         const t = (P.cards || {})[c.id];
         if (!t) E(`${lc}.js page.side.cards.${c.id}: 카드 문구가 없습니다`);
-        else for (const f of ["meta", "what", "why", "me", "ai", "stuck", "fix"]) if (!t[f]) E(`${lc}.js page.side.cards.${c.id}.${f}: 비어 있습니다`);
+        else for (const f of ["meta", "what", "decision", "result"]) if (!t[f]) E(`${lc}.js page.side.cards.${c.id}.${f}: 비어 있습니다`);
       }
     });
     (SD.list || []).forEach((it, i) => {
@@ -295,6 +295,9 @@ const usedImages = new Set(["hero"]);   // hero.webp 는 index.html 의 og:image
       useImg(it.icon, w + ".icon");
       for (const [lc, P] of [["ko", kp], ["en", ep]]) { const t = (P.list || {})[it.key]; if (!t || !t.name || !t.d) E(`${lc}.js page.side.list.${it.key}: name · d 가 필요합니다`); }
       if (it.status === "paused" && !/멈춤|보류|중단/.test(((kp.list || {})[it.key] || {}).d || "")) W(`ko.js page.side.list.${it.key}: 보류는 멈춘 이유를 한 줄 적습니다`);
+    });
+    (SD.stack || []).forEach((st) => {
+      useImg(st.icon, `stack.${st.key}.icon`);
     });
     (SD.tools || []).forEach((tl) => {
       useImg(tl.icon, `tools.${tl.key}.icon`);
