@@ -32,6 +32,7 @@ SITE.common = {
   // 사이드 프로젝트(#side). 규칙(단계 · 상태 · 숫자 · 이미지): docs/SIDE_PROJECTS.md. 글자는 ko.js / en.js 의 page.side
   // · cards: 대표 카드(최대 4, activities 의 id · 상세 페이지 있음). status: live / prep / exp / paused · updated: 마지막 의미 있는 업데이트
   // · list: 한 줄 목록(상세 없음, key 로 page.side.list 글자와 연결). icon 이 "" 이면 이름 첫 글자
+  // · 해 본 정도의 프로젝트(이름 + 짧은 설명, 상태 · 링크 없음)는 여기 없이 ko.js / en.js 의 page.side.tried 에만 적음
   // · stats: node tools/side-stats.mjs 출력값. daily 는 dailyFrom 부터 날짜별 커밋 수(AI 에이전트 커밋 포함)
   side: {
     cards: [
@@ -44,9 +45,7 @@ SITE.common = {
       {key: "trendnow", status: "live", icon: "side_icon_trendnow", href: "https://blog.naver.com/trendai"},
       {key: "vault", status: "live", icon: "side_tool_obsidian", href: ""},
       {key: "fightshoot", status: "prep", icon: "", href: "https://newbie-defense.vercel.app/"},
-      {key: "hellcord", status: "live", icon: "side_icon_hellcord", href: "https://hellcord-app.vercel.app/"},
-      {key: "editor", status: "exp", icon: "side_icon_editor", href: ""},
-      {key: "liveallife", status: "paused", icon: "side_icon_liveallife", href: ""}
+      {key: "editor", status: "exp", icon: "side_icon_editor", href: ""}
     ],
     stack: [
       {key: "claude", icon: "side_tool_claude", label: "Claude Code"},

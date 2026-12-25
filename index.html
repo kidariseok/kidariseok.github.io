@@ -436,6 +436,8 @@
   .sd-row span.d{font-size:14px;color:var(--muted);line-height:1.5}
   .sd-trace{font-size:12.5px;line-height:1.48;color:var(--text);padding:5px 10px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}
   .sd-trace em{font-style:normal;font:800 11px var(--display);letter-spacing:.05em;color:var(--accent-text);margin-right:6px}
+  .sd-tried{margin:16px 4px 0;font-size:14px;color:var(--muted);line-height:1.5}
+  .sd-tried p{margin:0 0 4px} .sd-tried ul{margin:0;padding:0;list-style:none} .sd-tried li{margin:0;padding:2px 0} .sd-tried b{color:var(--text);margin-right:6px}
   a.sd-row:hover{text-decoration:none} a.sd-row:hover b{color:var(--accent-text)}
   .sd-ico{width:40px;height:40px;border-radius:11px;object-fit:cover;display:grid;place-items:center;background:var(--tile);color:var(--ink);font:800 16px var(--display);box-shadow:inset 0 0 0 1px var(--line);user-select:none}
   /* AI 운영 원칙 3열 + 핵심 스택 1줄 */
@@ -1278,9 +1280,9 @@
     <p class="num" data-t="footer.updated" hidden></p>
   </div>
 </footer>
-<script src="content/common.js?v=1798118550"></script>
-<script src="content/ko.js?v=1798118550"></script>
-<script src="content/en.js?v=1798118550"></script>
+<script src="content/common.js?v=1798167298"></script>
+<script src="content/ko.js?v=1798167298"></script>
+<script src="content/en.js?v=1798167298"></script>
 <script>
 (function(){
   "use strict";
@@ -3555,6 +3557,19 @@
         lw.appendChild(row);
       });
       root.appendChild(lw);
+    }
+    // 해 본 정도의 프로젝트 (이름 + 짧은 설명. 상태 · 링크 없음)
+    if(P.tried && (P.tried.items || []).length){
+      var tb = el("div","sd-tried");
+      tb.appendChild(el("p", null, P.tried.label));
+      var tu = el("ul");
+      P.tried.items.forEach(function(it){
+        var tl = el("li");
+        tl.appendChild(el("b", null, it.name));
+        tl.appendChild(document.createTextNode(" " + it.d));
+        tu.appendChild(tl);
+      });
+      tb.appendChild(tu); root.appendChild(tb);
     }
     // 3. AI 운영 원칙 (3열) & 핵심 스택 1줄
     if((P.principles || []).length){

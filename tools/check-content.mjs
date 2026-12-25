@@ -296,6 +296,12 @@ const usedImages = new Set(["hero"]);   // hero.webp 는 index.html 의 og:image
       for (const [lc, P] of [["ko", kp], ["en", ep]]) { const t = (P.list || {})[it.key]; if (!t || !t.name || !t.d) E(`${lc}.js page.side.list.${it.key}: name · d 가 필요합니다`); }
       if (it.status === "paused" && !/멈춤|보류|중단/.test(((kp.list || {})[it.key] || {}).d || "")) W(`ko.js page.side.list.${it.key}: 보류는 멈춘 이유를 한 줄 적습니다`);
     });
+    const kt = (kp.tried || {}).items || [], et = (ep.tried || {}).items || [];
+    if (kt.map((t) => t.name).join("|") !== et.map((t) => t.name).join("|")) E("page.side.tried.items: ko.js 와 en.js 의 프로젝트 · 순서가 다릅니다");
+    for (const [lc, P, list] of [["ko", kp, kt], ["en", ep, et]]) {
+      if (list.length && !P.tried.label) E(`${lc}.js page.side.tried.label: 비어 있습니다`);
+      list.forEach((t, i) => { if (!t.name || !t.d) E(`${lc}.js page.side.tried.items[${i}]: name · d 가 필요합니다`); });
+    }
     (SD.stack || []).forEach((st) => {
       useImg(st.icon, `stack.${st.key}.icon`);
     });

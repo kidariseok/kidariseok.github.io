@@ -109,16 +109,18 @@ SITE.en = {
           pinHint: "87-test sandbox checklist and 4-part AI-ready handoff pack details unlock via Recruiter PIN (store identity stays anonymized)."
         }
       },
-      listHead: "Other projects", listSub: "Live services, experiments, and paused builds with 1-line decision traces",
+      listHead: "Other projects", listSub: "Live services, pre-launch work, and experiments with 1-line decision traces",
       list: {
         endofyear: {name: "Who Was I to You This Year", d: "An interactive year-end web service where friends' picks generate a 2027 sheep character.", trace: "Dropped sheep-first hook after Reels A/B/C drop-off analysis → question-led opener + GA4 UTM whitelist"},
         trendnow: {name: "trend.now", d: "An AI, tech & field-review blog/Instagram channel run via 3 consolidated bots, a single SSOT policy, and automated linters.", trace: "Unified 10 policy conflicts into 1 SSOT → 5→3 bots · 19:30 LaunchAgent ($0) · 22 Dec humanizer linter rule"},
         vault: {name: "Shared knowledge vault (Obsidian)", d: "A shared memory repository read first by multiple AI coding agents so hubs and decisions stay aligned.", trace: "Unified 997 sessions & 377 notes into one vault with a token-saving lookup order (hub → summary → body)"},
         fightshoot: {name: "FIGHTSHOOT", d: "A vertical card defense game inspired by military life, with a live web demo.", trace: "Pivoted shooter → vertical card defense · fixed rule loophole via auto-play bot + push-block approval guard"},
-        hellcord: {name: "HELLCORD", d: "A lightweight workout-logging PWA designed for fast entry.", trace: "Removed hardcoded build numbers in tests · 130/130 Node CI suite · hierarchy redesign spec"},
-        editor: {name: "Local video editor", d: "A local Electron video editor driven by AI for timeline assembly while I handle fine tuning.", trace: "Audited 55 reference screens → locked large preview + slim timeline layout with zero UI cloning"},
-        liveallife: {name: "Live A Life", d: "A pixel-art healing game set in Korean alleys. Switched from 3D to 2D, then paused after a pre-launch regression surfaced.", trace: "Pivoted 3D→2D & web-first over store release, then intentionally paused after catching a pre-launch regression"}
+        editor: {name: "Local video editor", d: "A local Electron video editor driven by AI for timeline assembly while I handle fine tuning.", trace: "Audited 55 reference screens → locked large preview + slim timeline layout with zero UI cloning"}
       },
+      tried: {label: "Also tried", items: [
+        {name: "HELLCORD", d: "A workout log app built for fast entry"},
+        {name: "Live A Life", d: "A pixel-art healing game set in Korean alleys"}
+      ]},
       status: {live: "Live", prep: "Pre-launch", exp: "Experiment", paused: "Paused"},
       principlesHead: "How I build with AI", principlesSub: "Operating standards validated across live deployments rather than a tool list",
       principles: [
