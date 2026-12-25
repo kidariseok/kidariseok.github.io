@@ -35,22 +35,28 @@ SITE.common = {
   // · stats: node tools/side-stats.mjs 출력값. daily 는 dailyFrom 부터 날짜별 커밋 수(AI 에이전트 커밋 포함)
   side: {
     cards: [
-      {id: "cafe-menubook-redesign", status: "live", updated: "2026-12-02", icon: "", shots: ["cafe_menubook_01", "cafe_menubook_02", "cafe_menubook_04"]},
-      {id: "swirld", status: "live", updated: "2026-11-18", icon: "side_icon_swirld", shots: ["swirld_01", "swirld_02", "swirld_03"]}
+      {id: "orca-pipeline-opt", status: "live", updated: "2026-12-22", icon: "side_tool_orca", featured: true, pinDeepDive: true, visual: "orca-pipeline", kpis: [{v: "5 → 3", k: "bots"}, {v: "105 / 105", k: "tests"}, {v: "264", k: "audit"}]},
+      {id: "swirld", status: "live", updated: "2026-12-12", icon: "side_icon_swirld", pinDeepDive: true, shots: ["swirld_01", "swirld_02", "swirld_03"]},
+      {id: "cafe-menubook-redesign", status: "live", updated: "2026-12-02", icon: "", pinDeepDive: true, shots: ["cafe_menubook_01", "cafe_menubook_02", "cafe_menubook_04"]}
     ],
     list: [
-      {key: "endofyear", status: "prep", icon: "side_icon_endofyear", href: "https://endofyear-2026.vercel.app/"},
-      {key: "orca", status: "live", icon: "side_tool_orca", href: ""},
-      {key: "fightshoot", status: "prep", icon: "", href: "https://newbie-defense.vercel.app/"},
+      {key: "endofyear", status: "live", icon: "side_icon_endofyear", href: "https://endofyear-2026.vercel.app/"},
       {key: "trendnow", status: "live", icon: "side_icon_trendnow", href: "https://blog.naver.com/trendai"},
+      {key: "vault", status: "live", icon: "side_tool_obsidian", href: ""},
+      {key: "fightshoot", status: "prep", icon: "", href: "https://newbie-defense.vercel.app/"},
       {key: "hellcord", status: "live", icon: "side_icon_hellcord", href: "https://hellcord-app.vercel.app/"},
       {key: "editor", status: "exp", icon: "side_icon_editor", href: ""},
       {key: "liveallife", status: "paused", icon: "side_icon_liveallife", href: ""}
     ],
-    tools: [
-      {key: "claude", icon: "side_tool_claude"}, {key: "chatgpt", icon: "side_tool_chatgpt"}, {key: "gemini", icon: "side_tool_gemini"},
-      {key: "antigravity", icon: "side_tool_antigravity"}, {key: "aside", icon: "side_tool_aside"}, {key: "orca", icon: "side_tool_orca"},
-      {key: "pickle", icon: ""}, {key: "figma", icon: "side_tool_figma"}, {key: "obsidian", icon: "side_tool_obsidian"}, {key: "notion", icon: "side_tool_notion"}
+    stack: [
+      {key: "claude", icon: "side_tool_claude", label: "Claude Code"},
+      {key: "chatgpt", icon: "side_tool_chatgpt", label: "Codex"},
+      {key: "gemini", icon: "side_tool_gemini", label: "Gemini"},
+      {key: "antigravity", icon: "side_tool_antigravity", label: "Antigravity"},
+      {key: "orca", icon: "side_tool_orca", label: "Orca"},
+      {key: "aside", icon: "side_tool_aside", label: "Aside"},
+      {key: "obsidian", icon: "side_tool_obsidian", label: "Obsidian"},
+      {key: "figma", icon: "side_tool_figma", label: "Figma"}
     ],
     stats: {updated: "2026-11-26", from: "2026-09-23", span: 65, commits: 1267, repos: 11, days: 54, avgHours: 3.8, avgMonth: "2026-11",
       dailyFrom: "2026-09-01", daily: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,16,50,12,19,0,14,0,2,10,12,18,5,0,0,0,2,2,16,1,6,54,35,3,8,1,0,76,54,59,27,46,55,31,41,22,14,45,13,63,4,1,57,21,36,28,13,13,0,2,35,27,37,9,19,33,24,26,17,13,0,0,0,5,0]}
@@ -107,6 +113,12 @@ SITE.common = {
       id: "cafe-menubook-redesign",
       start: "2026-11-29",
       end: "2026-12-02",
+      category: "project"
+    },
+    {
+      id: "orca-pipeline-opt",
+      start: "2026-11-21",
+      end: "2026-12-18",
       category: "project"
     },
     {id:"warak-mentoring", start:"2026-11-10", category:"edu"},

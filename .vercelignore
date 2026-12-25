@@ -2,3 +2,10 @@ docs
 tools
 CLAUDE.md
 AGENTS.md
+# 비공개 자료와 로컬 설정: 로컬에서 vercel 명령으로 올려도 빠지게 합니다
+private
+.env
+.env.*
+.agents
+.claude
+.playwright-mcp

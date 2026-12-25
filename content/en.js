@@ -36,9 +36,9 @@ window.SITE = window.SITE || {};
 SITE.en = {
   name: "JINSEOK OH",
   page: {
-    // 상단 메뉴 5개 (휴대폰에서는 상단 바 아래에 가로 한 줄로 나옵니다)
-    nav: {work:"Work", side:"Side projects", about:"About", activities:"Activities", credentials:"Credentials", contact:"Contact"},
-    tabs: {label: "Choose a view", acts: "Activities · Credentials", side: "Side projects"},   // tabs under the first screen (label is for screen readers)
+    // 상단 메뉴 (휴대폰에서는 상단 바 아래에 가로 한 줄로 나옵니다)
+    nav: {work:"Work", side:"Projects", about:"About", activities:"Activities", credentials:"Credentials", contact:"Contact"},
+    tabs: {label: "Choose a view", side: "Projects", acts: "Activities · Credentials"},   // tabs under the first screen (Projects first by default)
     hero: {
       school: "Computer Education, Sungkyunkwan University · Entered 2024",
       // 학교 줄 끝 배지. 학점은 여기와 '이력' EDUCATION 줄, 두 곳에만 나옵니다
@@ -46,7 +46,7 @@ SITE.en = {
       gpaMax: "/ 4.5",
       headline: "Connecting Technology, People, and Industry.",
       intro: "I have built hands-on experience across technology, education, service planning and global projects. Beyond understanding technology itself, I focus on how planning and field execution bring it to the real needs of people and organizations.",
-      buttonWork: "View activities",
+      buttonWork: "View projects",
       buttonCv: "Download CV",
       cvOther: "Korean CV"
     },
@@ -65,52 +65,68 @@ SITE.en = {
       open: "View project", play: "Hover to play", tbd: "To confirm"
     },
     side: {
-      kicker: "SIDE PROJECTS",
-      title: "Side projects",
-      cardsHead: "Featured projects", cardsSub: "Projects with a full record of where they got stuck and how I worked through it",
-      labels: {why: "WHY", meai: "ME vs AI", stuck: "STUCK → FIX", me: "Me:", ai: "AI:", go: "Read the full record"},
-      cards: {
-        "cafe-menubook-redesign": {meta: "Web UI/UX · Handed off", what: "Reverse-engineered and redesigned a local specialty cafe's QR menu, then delivered an AI-ready handoff pack adopted in live stores.", why: "I wanted to close the gap between the cafe's calm space and its QR menu - and verify compatibility in an isolated sandbox without touching live ops.", me: "read-only guardrails · IA & glass ticket design · AI handoff strategy", ai: "public analysis · Figma/React prototype · sandbox verification", stuck: "11 EventSource listeners stalled in sandbox testing, and the owner added a new staff login hub mid-proposal", fix: "switched to a single Firebase SDK connection and pivoted to a 1-page brief + AI-ready design pack"},
-        swirld: {meta: "iOS · Web app", what: "A multi-currency budget app planned for exchange students and released on the App Store.", why: "I wanted to track spending across currencies at the exact rates I exchanged at.", me: "problem definition · money storage rules · release QA", ai: "app implementation", stuck: "Today's rate distorts the won cost of 300 spent from 3,000 koruna", fix: "stored integer units and each batch's won cost from the first schema"}
+      kicker: "PROJECTS",
+      title: "Projects",
+      pinBtn: "Recruiter PIN",
+      pinUnlocked: "Deep-dive unlocked",
+      pinLock: "Lock",
+      pinModal: {
+        kicker: "RECRUITER ACCESS",
+        title: "Recruiter deep-dive access",
+        desc: "Enter your PIN to unlock private channel names, AS-IS → TO-BE optimization flows, raw JSONL forensic figures, and trade-off decision logs.",
+        placeholder: "Enter PIN",
+        submit: "Unlock",
+        loading: "Verifying…",
+        errInvalid: "Invalid PIN. Please check and try again.",
+        errLimit: "Too many failed attempts. Please try again later.",
+        errConfig: "The PIN verification server is not configured yet.",
+        errNet: "Could not reach the verification server. Please try again later.",
+        foot: "To protect operational details, PIN checks and private data run server-side only and are never stored in the public repository."
       },
-      listHead: "Other experiments", listSub: "Detailed records are being added one by one",
+      cardsHead: "Featured projects", cardsSub: "Core builds verified through shipping, live adoption, and cost optimization",
+      labels: {decision: "KEY DECISION", result: "VERIFIED OUTCOME", go: "Read the full record", pinTag: "PIN deep-dive", pinCta: "Unlock live flows & forensics with PIN", asIs: "AS-IS Bottleneck", toBe: "TO-BE Optimization", tradeoff: "Trade-off Call"},
+      kpis: {bots: "Blog Fleet (SNS $0)", tests: "Shared CLI Tests Pass", audit: "Sessions Audited (8,054 Calls)"},
+      cards: {
+        "orca-pipeline-opt": {
+          meta: "AI Systems · Multi-Agent Ops · Optimization",
+          what: "Audited 264 live sessions across 3 multi-agent content & blog pipelines, then verified which optimizations preserved quality and rolled back those that did not.",
+          decision: "Rolled back local LLM & full templating after empirical quality drops; kept shared CLIs, 5→3 bot merge, $0 OS cron, and long-form/shorts split.",
+          result: "5→3 bots consolidated · $0 daily SNS cron · 105/105 CLI tests passing · evidence-based quality vs cost boundaries locked.",
+          pinHint: "Live channel names, 164-video archive, current bot policies (as of 22 Dec), and FigJam boards unlock via Recruiter PIN."
+        },
+        swirld: {
+          meta: "iOS · Web Product",
+          what: "Planned and shipped a multi-currency exchange-student budget app to the App Store, now undergoing a December UI overhaul.",
+          decision: "Locked integer minor units + per-batch KRW cost in the initial schema; added Gray System redesign and iOS shortcut intake in Dec.",
+          result: "Shipped free on the App Store in 16 days · validated against 120 app schemas · v2 redesign branch active.",
+          pinHint: "28-point v2 Founder decision ledger and iOS 27 on-device notification intake architecture unlock via Recruiter PIN."
+        },
+        "cafe-menubook-redesign": {
+          meta: "Web UI/UX · Live Adoption",
+          what: "Audited and redesigned a local specialty cafe's QR menu in read-only isolation, delivering an AI-ready handoff pack adopted across 3 branches.",
+          decision: "Restructured 17 flat tabs into 4 groups, replaced 11 EventSource streams with 1 Firebase SDK link, pivoted to an AI-ready pack.",
+          result: "Verified in an isolated sandbox (87/87 tests pass) · proposed design tone adopted across all 3 live stores.",
+          pinHint: "87-test sandbox checklist and 4-part AI-ready handoff pack details unlock via Recruiter PIN (store identity stays anonymized)."
+        }
+      },
+      listHead: "Other projects", listSub: "Live services, experiments, and paused builds with 1-line decision traces",
       list: {
-        endofyear: {name: "Who Was I to You This Year", d: "A year-end web service where friends' picks generate your 2027 sheep character. Deployed to production on 19 Nov, with official launch set for 3 Dec."},
-        orca: {name: "Orca bot team + shared vault", d: "A multi-agent setup where AI workers take distinct roles and read from the same shared memory before acting."},
-        fightshoot: {name: "FIGHTSHOOT", d: "A card defense game inspired by military life. An auto-play bot exposed a rule loophole, which led to a rule revision; a web demo is live."},
-        trendnow: {name: "trend.now", d: "An AI and tech event curation blog. Automation stops at saving drafts; I review and publish every post myself."},
-        hellcord: {name: "HELLCORD", d: "A lightweight workout-logging PWA designed for fast entry."},
-        editor: {name: "Local video editor", d: "A personal video editor operated by AI while I handle fine adjustments. Used to produce the SWIRLD ad."},
-        liveallife: {name: "Live A Life", d: "A pixel-art healing game set in Korean alleys. Switched from 3D to 2D, then paused after a pre-launch regression surfaced."}
+        endofyear: {name: "Who Was I to You This Year", d: "An interactive year-end web service where friends' picks generate a 2027 sheep character.", trace: "Dropped sheep-first hook after Reels A/B/C drop-off analysis → question-led opener + GA4 UTM whitelist"},
+        trendnow: {name: "trend.now", d: "An AI, tech & field-review blog/Instagram channel run via 3 consolidated bots, a single SSOT policy, and automated linters.", trace: "Unified 10 policy conflicts into 1 SSOT → 5→3 bots · 19:30 LaunchAgent ($0) · 22 Dec humanizer linter rule"},
+        vault: {name: "Shared knowledge vault (Obsidian)", d: "A shared memory repository read first by multiple AI coding agents so hubs and decisions stay aligned.", trace: "Unified 997 sessions & 377 notes into one vault with a token-saving lookup order (hub → summary → body)"},
+        fightshoot: {name: "FIGHTSHOOT", d: "A vertical card defense game inspired by military life, with a live web demo.", trace: "Pivoted shooter → vertical card defense · fixed rule loophole via auto-play bot + push-block approval guard"},
+        hellcord: {name: "HELLCORD", d: "A lightweight workout-logging PWA designed for fast entry.", trace: "Removed hardcoded build numbers in tests · 130/130 Node CI suite · hierarchy redesign spec"},
+        editor: {name: "Local video editor", d: "A local Electron video editor driven by AI for timeline assembly while I handle fine tuning.", trace: "Audited 55 reference screens → locked large preview + slim timeline layout with zero UI cloning"},
+        liveallife: {name: "Live A Life", d: "A pixel-art healing game set in Korean alleys. Switched from 3D to 2D, then paused after a pre-launch regression surfaced.", trace: "Pivoted 3D→2D & web-first over store release, then intentionally paused after catching a pre-launch regression"}
       },
       status: {live: "Live", prep: "Pre-launch", exp: "Experiment", paused: "Paused"},
-      toolsHead: "AI tools I've used", toolsSub: "Select a logo to see how I used it", usedIn: "USED IN",
-      tools: {
-        claude: {name: "Claude", plan: "Max · since 16 Nov", role: "Primary tool · planning and delegated coding", uses: ["Delegated the implementation of SWIRLD, the year-end service and this portfolio to Claude Code.", "Used Claude artifacts to test early ideas as one-page prototypes.", "Upgraded from Pro to Max on 16 Nov as usage grew."], used: ["SWIRLD", "Year-end service", "Portfolio"]},
-        chatgpt: {name: "ChatGPT · Codex", plan: "Plus", role: "Plan review · images · hand-offs", uses: ["Generated an independent game plan to compare against Claude's and Gemini's proposals.", "Used it to generate the 48 sheep character frames and game character art.", "Handed development over to Codex via a hand-off doc whenever Claude usage ran out."], used: ["FIGHTSHOOT", "Year-end service"]},
-        gemini: {name: "Gemini", plan: "Google AI Pro", role: "Research · game art", uses: ["Used Deep Research on public sources about North and South Korean ground forces to compile 3 reference docs.", "Used the Argon model to generate game character and background art."], used: ["FIGHTSHOOT"]},
-        antigravity: {name: "Antigravity", plan: "IDE agent", role: "External audit · internal tools", uses: ["Assigned it as an external auditor to review the year-end service code written by other AIs (23 findings).", "Used it to build a local dashboard tracking AI tool usage.", "Used it to index scattered files across my Google Drive."], used: ["Year-end service", "Shared vault"]},
-        aside: {name: "Aside", plan: "AI browser", role: "Research · automated routines", uses: ["Used it for benchmark research and fact cross-checks for this section.", "Set up a blog pipeline that automates up to saving drafts, leaving final publishing to me.", "Ran recurring routines for morning briefings, flight deals and cancelled show tickets."], used: ["trend.now", "Portfolio"]},
-        orca: {name: "Orca", plan: "Orchestration", role: "AI bot team operations", uses: ["Configured a lead bot to assign tasks across Claude, Codex and Antigravity workers.", "Connected Slack bots to check open PRs and pending to-dos every day.", "Required explicit approval before any push, merge or deployment."], used: ["FIGHTSHOOT", "Orca + vault"]},
-        pickle: {name: "Pickle", plan: "Personal agent", role: "Schedule · daily routines", uses: ["Used it for scheduling, calendar management and tracking open performance seats.", "Piloted blog automation here first, then handed the routine over once the Orca bots were ready."], used: ["trend.now"]},
-        figma: {name: "Figma", plan: "Design", role: "Screen design", uses: ["Designed the user flow and first UI for the year-end service.", "Had AI drive Figma directly to switch text styles in bulk through font variables."], used: ["Year-end service"]},
-        obsidian: {name: "Obsidian", plan: "Shared memory", role: "Vault every AI reads first", uses: ["Consolidated 925 scattered AI chats and work logs into one vault (25 Nov).", "Set up a nightly routine that gathers new logs and rebuilds the index."], used: ["Orca + vault"]},
-        notion: {name: "Notion", plan: "Long-time notebook", role: "Personal workspace", uses: ["Tracked certificates, graduation requirements, scholarships and exchange schedules in one place.", "Kept source records for 20 activities - the basis for this portfolio's activity pages and CV."], used: ["Portfolio"]}
-      },
-      logHead: "Build log", logSub: "New experiments and key milestones, logged by date",
-      log: [
-        {d: "2026-12-02", t: "Specialty Cafe QR Menu", p: "Delivered 1-page brief and AI-ready design pack; owner confirmed live store adoption"},
-        {d: "2026-11-29", t: "Specialty Cafe QR Menu", p: "Read-only public analysis, IA/UI redesign and sandbox-verified prototype"},
-        {d: "2026-11-22", t: "Shared knowledge vault", p: "Organized records so every AI session reads from the same memory"},
-        {d: "2026-11-19", t: "Who Was I to You This Year", p: "Deployed to production (official launch 3 Dec)"},
-        {d: "2026-11-18", t: "SWIRLD", p: "Released on the App Store"},
-        {d: "2026-11-16", t: "Claude Max", p: "Upgraded from Pro as usage grew"},
-        {d: "2026-11-02", t: "SWIRLD", p: "Wrote a 24-page AI operating manual before any code; first commit the same day"},
-        {d: "2026-10-20", t: "FIGHTSHOOT", p: "Pivoted from a shooter to a vertical card defense game"},
-        {d: "2026-10-17", t: "FIGHTSHOOT", p: "Started as ‘QRF: 5-Minute Standby’, with 3 reference docs"},
-        {d: "2026-09-23", t: "First commit", p: "Where this commit record begins"},
-        {d: "2026-09-16", t: "COMMET", p: "Year-end letter prototype (origin of the year-end service)"}
-      ]
+      principlesHead: "How I build with AI", principlesSub: "Operating standards validated across live deployments rather than a tool list",
+      principles: [
+        {n: "01", t: "Specs & Isolation First", d: "Lock data schemas and operating specs before coding, and verify every external integration inside an isolated sandbox."},
+        {n: "02", t: "Quality-First Selective FinOps", d: "Offload deterministic work to shared CLIs and OS schedulers, and roll back any local-model or template shortcut that degrades output quality."},
+        {n: "03", t: "Explicit Approval & Automated Gates", d: "Keep progress nudges strictly separate from paid-spend approval; enforce automated tests and explicit human sign-off before release."}
+      ],
+      stackLabel: "CORE STACK"
     },
     about: {
       kicker: "ABOUT",
@@ -147,8 +163,8 @@ SITE.en = {
   ui: {
     back: "Back to activity log",
     backWork: "Back to selected work",
-    backSide: "Back to side projects",
-    workRef: "In side projects",
+    backSide: "Back to projects",
+    workRef: "Featured under Projects",
     prev: "Previous",
     next: "Next",
     files: "Attachments",
@@ -250,6 +266,64 @@ SITE.en = {
     }
   },
   activities: {
+    "orca-pipeline-opt": {
+      "title": "AI Multi-Agent Pipeline Operations & Optimization",
+      "org": "Side project · AI Systems · Operations",
+      "summary": "Audited 264 live sessions across 3 multi-agent content & blog pipelines, rolling back quality-degrading local shortcuts while keeping shared CLIs, 3-bot consolidation, and format-split flows.",
+      "short": "Audited 3 multi-agent pipelines (264 sessions) and rebuilt production around quality-safe optimizations",
+      "panel": {
+        "role": "System architecture · token forensics · quality/cost rollback calls · bot policy SSOT (AI agents wrote the code)",
+        "where": "Local Mac mini (Apple M6 · 32GB) · Orca multi-agent",
+        "scale": "Orca · Python · Node.js · Aside CLI · LaunchAgent",
+        "result": "5→3 blog bots · $0 daily SNS cron · 105/105 CLI tests passing · long-form (Opus v4.2) / standalone shorts (Gemini) split",
+        "key": "5 → 3 bots"
+      },
+      "glance": {
+        "problem": "Live multi-agent pipelines shipped outputs, but unreset long sessions (61.1%), cache overhead (81–89%), and 5-bot policy conflicts accumulated.",
+        "decision": "Benchmarked local LLMs & templating, then <b>rolled back everything that hurt output quality</b> and kept only zero-regression structural wins.",
+        "result": "Shipped 5→3 bot merge, $0 OS LaunchAgent cron, 105/105 CLI tests, and format-split workflows backed by live bot SSOT rules.",
+        "resultLabel": "Live production state",
+        "key": "5 → 3 bots",
+        "note": "Grounded in 18 Dec forensic audits and live bot MEMORY/SSOT files as of 22 Dec 2026. Live channel names & FigJam boards unlock via Recruiter PIN."
+      },
+      "brief": {
+        "proof": "orca-xray",
+        "headline": "Audited 264 sessions (8,054 calls) across 3 live multi-agent pipelines, benchmarked local models, rolled back quality regressions, and kept only zero-regression structural optimizations.",
+        "metrics": [
+          {"k": "BOT FLEET", "v": "5 → 3 Bots (-40%)", "sub": "Daily SNS on OS LaunchAgent ($0 LLM) · 791MB reclaimed", "hi": true},
+          {"k": "SHARED CLI QA", "v": "105 / 105 Pass", "sub": "Shorts (53) + blog (52) shared CLIs · 60fps capture"},
+          {"k": "QUALITY FIRST", "v": "Local LLM · TTS Rolled Back", "sub": "Kept Opus v4.2 for long-form · split Gemini flow for solo shorts"}
+        ],
+        "ledgerLabel": "Decisions I made",
+        "ledger": [
+          {"d": "12.19", "fork": "New method cut the assembly step to $1.66", "call": "Back to the top model in a day", "why": "Visible quality drop in the first output"},
+          {"d": "12.08", "fork": "AI took a nudge as spend approval", "call": "Paid work needs my explicit OK on cost", "why": "31 paid voice lines and 2 tracks made without approval"},
+          {"d": "12.18", "fork": "5 blog bots with overlapping roles", "call": "Merged into 3, publishing on a schedule", "why": "$0 in AI calls for the daily publishing job"}
+        ],
+        "lessonLabel": "Core Principle",
+        "lesson": "Chasing the cheapest local model is not optimization. Benchmarking, rolling back quality regressions, and keeping only zero-regression structural gains wins in production."
+      },
+      "body": [
+        {"lead":"AI Multi-Agent Pipelines · From forensic log audits and quality rollbacks to a durable live system"},
+        {"p":"I operate three Orca-based multi-agent pipelines for batch short-form video, tech long-form/shorts, and blog/SNS publishing. When quota burn and fragmented bot policies escalated in mid-December, I audited 264 live JSONL sessions (8,054 calls), prototyped aggressive v3/v4 optimizations including local models, then empirically rolled back anything that hurt visual or editorial quality to arrive at the current production architecture."},
+        {"facts":["264 sessions · 8,054 calls audited","5 → 3 blog bots · $0 daily SNS cron","105/105 shared CLI tests passing","Local LLM & TTS benchmarked & excluded on quality"]},
+        {"k":"01 · Log forensics","toc":"Log forensics","h":"Direct media spend was tiny, yet structural overhead exceeded 80%."},
+        {"p":"Direct paid media for batch shorts stayed under 100 KRW per video. Aggregating all 264 local agent sessions (8,054 invocations) against official API list rates, however, showed actual output was only 11–18% while <b>81–89% went to prompt cache write/read overhead</b>."},
+        {"boxes":["A single coordinator chat left unreset for 21 days accounted for 61.1% of one pipeline's API-equivalent cost.","In motion long-form runs, 76.1% of Opus 5.5 turns executed deterministic Bash commands (ffmpeg, python, ls).","Live inspection caught an upload flow still running Sonnet after being instructed to use Haiku.","Five fragmented blog bots carried 10 conflicting editorial rules and ran idle daily LLM crons."]},
+        {"k":"02 · Optimizations kept","toc":"Kept optimizations","h":"I moved zero-regression deterministic work into shared CLIs and OS schedulers."},
+        {"p":"To eliminate structural waste without compromising creative or editorial standards, I kept only the changes that held up under live production review."},
+        {"cmp":[{"n":"AS-IS","t":"Monolithic sessions · copied scripts · 5 bots","d":"Up to 1,086K context accumulation, 190+ copied scripts, 10 conflicting bot rules, idle daily LLM crons"},{"n":"CURRENT","t":"Shared CLIs · 3 bots · OS cron · format split","d":"3 shared CLIs (105/105 tests), 1 SSOT across 3 bots, $0 19:30 LaunchAgent, Opus v4.2 long-form vs Gemini solo shorts"}]},
+        {"cards":[{"n":"01","t":"Shared CLIs & 60fps Capture","d":"Consolidated ad-hoc scripts into shared CLIs (short-form CLI, long-form CLI, blog-tools) and automated Puppeteer+FFmpeg 60fps capture (rec_kit)."},{"n":"02","t":"5 → 3 Bot Merge & $0 Cron","d":"Consolidated 5 blog bots into 3 mode-based bots (-40%) and moved 19:30 Instagram publishing to macOS LaunchAgent ($0 LLM tokens)."},{"n":"03","t":"Format-Split Flows (20 Dec)","d":"Kept Opus v4.2 for quality-critical long-form while splitting standalone shorts into a fast Gemini-only flow sharing the same capture/assembly CLIs."},{"n":"04","t":"Spend Guards & Humanizer Linter","d":"Enforced strict spend-approval rules, banned AI-generated company logos, and added anti-AI-filler lint rules (lint_humanizer.py) across all bots."}]},
+        {"k":"03 · Rolled back after testing","toc":"Quality rollbacks","h":"I excluded local LLM, local TTS, and heavy templating after empirical quality failures."},
+        {"p":"On 18 Dec I deployed a full local MLX stack on Apple M6 32GB and dry-ran only the assembly and QA steps (18 calls), with the script and voice already final. On <b>19 Dec, inspecting the actual output revealed clear quality drops</b>, so I rolled back those shortcuts rather than shipping degraded work."},
+        {"checks":["Local LLM (Qwen3-30B-A3B, 63–69 tok/s): missed 2/12 subtle conditional fact-check errors and produced 9 scene-spec timing/key errors → excluded from production","Local TTS (Qwen3-TTS 1.7B, self-recorded): 3-min stress test surfaced 2/12 chunk tail-clipping & pitch drift → kept Gemini TTS primary, local isolated as overflow fallback","70% Scene-Kit templating: first v4 render looked flat compared to bespoke motion → restricted templates to TOC/outro chrome and restored Opus v4.2 for motion","Local BGM (Stable Audio 3): fast 0.65–2.7s loops but simpler texture → restored Codex for long-form, limited local BGM to shorts/tests"]},
+        {"note":"<b>Provenance & access</b><br>· Every claim above is cross-checked against 18 Dec benchmark/forensic reports and live Orca bot `MEMORY.md` / `TRENDNOW_BLOG_POLICY.md` files as of 22 Dec 2026.<br>· Live channel names, the 164-video archive, and FigJam boards unlock via the <b>Recruiter PIN</b> button above."},
+        {"k":"04 · How I worked with AI","toc":"AI split","h":"I owned the audit rubric, quality rollbacks and guardrails; AI implemented the CLIs and tests."},
+        {"roles":{"tl":"AI agents","ml":"MY CONTRIBUTION","team":["JSONL forensic scripts, 3 shared CLIs, rec_kit and linter implementation (Claude Code · Antigravity)","Local MLX benchmarking and 105 unit/E2E tests (Claude Code)","AS-IS vs TO-BE FigJam diff board assembly (Claude Code)"],"mine":["Initiating the 264-session audit and authoring live bot SSOT & spend-approval guardrails","Reviewing v4 outputs firsthand and rolling back local LLM, heavy templating and local TTS (v4.2)","Designing the long-form (Opus v4.2) vs solo shorts (Gemini) split and 5→3 blog bot consolidation","Enforcing authentic official icons and humanizer linter rules across active bots"]}},
+        {"k":"05 · Looking back","toc":"Looking back","h":"Real optimization meant empirically finding where quality breaks — not picking the cheapest model."},
+        {"p":"At first, replacing cloud calls with local LLMs and templates looked like an obvious 90%+ win. Inspecting actual outputs proved that degraded automation cannot ship and only creates rework. Stripping out zero-regression structural waste (shared CLIs, OS crons, 3-bot consolidation) while protecting creative quality with top models proved far more durable in production."}
+      ]
+    },
     "cafe-menubook-redesign": {
       "title": "Specialty Cafe QR Menu Redesign",
       "org": "Side project · Web UI/UX",
@@ -257,28 +331,20 @@ SITE.en = {
       "short": "Redesigned a specialty cafe's QR menu in a sandbox and delivered an AI-ready handoff pack adopted in live stores",
       "panel": {"role":"Problem definition · analysis guardrails · UI/UX decisions · final handoff (AI agents wrote the code)","where":"Local specialty cafe (anonymized)","scale":"Figma · React · Vite · Firebase","result":"Proposed tone applied to the live store menu · AI handoff pack delivered (2 Dec 2026)","key":"Live adoption"},
       "brief": {
-        "headline": "Audited and redesigned a local specialty cafe's QR menu in an isolated sandbox, then delivered an AI-ready handoff pack adopted in live stores.",
+        "proof": "cafe-split",
+        "headline": "Audited and redesigned a local specialty cafe's QR menu in read-only isolation, then delivered an AI-ready handoff pack adopted across 3 live stores.",
         "metrics": [
-          {"k": "RESULT", "v": "Applied in Live Stores", "sub": "Proposed tone applied to the live store menu · AI handoff pack delivered (2 Dec 2026)", "hi": true}
+          {"k": "RESULT", "v": "Adopted in 3 Stores", "sub": "Proposed tone applied live (2 Dec 2026)", "hi": true},
+          {"k": "SANDBOX QA", "v": "87 / 87 Pass", "sub": "11 SSE streams → single Firebase SDK"},
+          {"k": "IA REVISION", "v": "17 Tabs → 4 Groups", "sub": "Code-prefix grouping · 0 EN crashes"}
         ],
-        "didLabel": "WHAT I BUILT & FIXED",
-        "did": [
-          {"k": "Public Audit", "v": "Flagged plaintext PINs, open DB reads and an EN quiz crash separately from the UI pitch"},
-          {"k": "UI & IA Rev", "v": "17 flat tabs → code-prefix 4 groups, sticky acidity bar, auto taste scoring and glass ticket"},
-          {"k": "Sandbox Fix", "v": "Reproduced HTTP/1.1 stall (11 streams) in an isolated test DB + admin mirror; swapped to Firebase SDK"},
-          {"k": "AI Handoff", "v": "Seeing the owner drive updates directly, delivered a 1-page PDF, screen specs & README-FOR-AI"}
+        "ledgerLabel": "Decisions I made",
+        "ledger": [
+          {"d": "12.02", "fork": "Shop added staff login after my proposal", "call": "Dropped the swap, sent a reference pack", "why": "A full swap risked breaking staff login"},
+          {"d": "11.30", "fork": "Plaintext password in the public source", "call": "Its own section at the top of the proposal", "why": "Shop safety comes first, even if the proposal is declined"}
         ],
-        "lessonLabel": "KEY LESSON",
-        "lesson": "An owner who knows their store and workflow best naturally prefers improving their own system over outsourcing a full replacement. Going forward, I will keep prototypes private when pitching paid freelance work, and pair an open prototype with practical handoff files whenever building out of goodwill.",
-        "stepsLabel": "PROJECT STORYLINE (6 STEPS)",
-        "steps": [
-          {"n": "01", "t": "First Visit", "d": "Spotted UI tone & navigation gaps"},
-          {"n": "02", "t": "Redesign", "d": "Public audit · IA/UI rev · sandbox"},
-          {"n": "03", "t": "1st Proposal", "d": "Sent security check & Before/After"},
-          {"n": "04", "t": "Owner Upgrade", "d": "Owner rolled out staff login hub"},
-          {"n": "05", "t": "AI Handoff", "d": "Diff check · 1-page PDF · design pack"},
-          {"n": "06", "t": "Live Adoption", "d": "Proposed tone applied in live stores", "hi": true}
-        ]
+        "lessonLabel": "Core Principle",
+        "lesson": "When owners actively evolve their own system, an AI-ready migration pack outperforms a drop-in code overwrite."
       },
       "body": [
         {"lead":"Specialty Cafe QR Menu · From a guest's friction to sandbox verification and live store adoption"},
@@ -319,7 +385,24 @@ SITE.en = {
       "org": "Side project · iOS app",
       "summary": "Planned a multi-currency budget app while preparing for an exchange in Czechia, shipping to the App Store in 16 days with AI agents writing the code.",
       "short": "Planned a multi-currency budget app for exchange students and shipped it with AI agents in 16 days",
-      "panel": {"role":"Planning · core design decisions · release QA (AI agents wrote the code)","where":"iOS App Store · web beta","scale":"Expo · React Native · Supabase","result":"Released free on the Korean App Store, 18 Nov 2026","key":"16 days"},
+      "panel": {"role":"Planning · core design decisions · release QA (AI agents wrote the code)","where":"iOS App Store · web beta","scale":"Expo · React Native · Supabase","result":"Released free on the Korean App Store (18 Nov 2026) · v2 UI overhaul active","key":"16 days"},
+      "brief": {
+        "proof": "swirld-fx",
+        "headline": "Planned and shipped a multi-currency exchange-student budget app locked to actual exchange-batch costs, releasing on the App Store in 16 days.",
+        "metrics": [
+          {"k": "SHIP SPEED", "v": "16 Days to App Store", "sub": "24-page operating manual first → free release (18 Nov 2026)", "hi": true},
+          {"k": "DATA MODEL", "v": "Integer · Locked Cost", "sub": "Audited 120 app schemas → kept Supabase + integer units"},
+          {"k": "V2 OVERHAUL", "v": "28 Calls · 9-Color UI", "sub": "Dec Gray System redesign · iOS 27 on-device intake spec"}
+        ],
+        "ledgerLabel": "Decisions I made",
+        "ledger": [
+          {"d": "11.04", "fork": "Recalculating past spending at today's rate", "call": "Locked KRW cost at the time of exchange", "why": "Past spending stays put when rates move"},
+          {"d": "11.16", "fork": "Tempted to swap the DB 2 days before launch", "call": "Kept the existing DB", "why": "Compared 120 apps; the real risk was no backups"},
+          {"d": "12.09", "fork": "28 review questions for the v2 redesign", "call": "Overrode 2 of the recommendations", "why": "Split food from cafe; lifted the new-feature freeze"}
+        ],
+        "lessonLabel": "Core Principle",
+        "lesson": "Anchoring one concrete user scene ('300 out of 3,000 koruna') into the very first schema kept multi-agent speed from drifting."
+      },
       "body": [
         {"lead":"SWIRLD · A multi-currency budget app built around your actual exchange rates"},
         {"p":"A multi-currency budget app for recording and reviewing living and travel expenses <b>at the rate you actually exchanged at</b>. I handled problem definition, core decisions and release QA while delegating implementation to AI agents (Claude Code, Codex and Antigravity), shipping to the App Store in 16 days."},
