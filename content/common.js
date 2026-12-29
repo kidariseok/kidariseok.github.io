@@ -36,13 +36,14 @@ SITE.common = {
   // · stats: node tools/side-stats.mjs 출력값. daily 는 dailyFrom 부터 날짜별 커밋 수(AI 에이전트 커밋 포함)
   side: {
     cards: [
-      {id: "orca-pipeline-opt", status: "live", updated: "2026-12-22", icon: "side_tool_orca", featured: true, pinDeepDive: true, visual: "orca-pipeline", kpis: [{v: "5 → 3", k: "bots"}, {v: "105 / 105", k: "tests"}, {v: "264", k: "audit"}]},
-      {id: "swirld", status: "live", updated: "2026-12-12", icon: "side_icon_swirld", pinDeepDive: true, shots: ["swirld_01", "swirld_02", "swirld_03"]},
-      {id: "cafe-menubook-redesign", status: "live", updated: "2026-12-02", icon: "", pinDeepDive: true, shots: ["cafe_menubook_01", "cafe_menubook_02", "cafe_menubook_04"]}
+      {id: "swirld", status: "live", updated: "2026-12-28", icon: "side_icon_swirld", featured: true, pinDeepDive: true, visual: "swirld-showcase", shots: ["swirld_03", "swirld_01", "swirld_02"], kpis: [{v: "v1.2.0", k: "swirldVer"}, {v: "2,090", k: "swirldTests"}, {v: "347 · 27/27", k: "swirldFigma"}]},
+      {id: "cafe-menubook-redesign", status: "live", updated: "2026-12-02", icon: "", pinDeepDive: true, shots: ["cafe_menubook_01", "cafe_menubook_02", "cafe_menubook_04"]},
+      {id: "orca-pipeline-opt", status: "live", updated: "2026-12-22", icon: "side_tool_orca", pinDeepDive: true, visual: "orca-pipeline", kpis: [{v: "5 → 3", k: "bots"}, {v: "105 / 105", k: "tests"}, {v: "264", k: "audit"}]}
     ],
     list: [
       {key: "endofyear", status: "live", icon: "side_icon_endofyear", href: "https://endofyear-2026.vercel.app/"},
       {key: "trendnow", status: "live", icon: "side_icon_trendnow", href: "https://blog.naver.com/trendai"},
+      {key: "macmini", status: "live", icon: "", href: "https://macmini-concept.vercel.app"},
       {key: "vault", status: "live", icon: "side_tool_obsidian", href: ""},
       {key: "fightshoot", status: "prep", icon: "", href: "https://newbie-defense.vercel.app/"},
       {key: "editor", status: "exp", icon: "side_icon_editor", href: ""}
@@ -124,7 +125,7 @@ SITE.common = {
     {
       id: "swirld",
       start: "2026-11-02",
-      end: "2026-11-18",
+      end: "2026-12-28",
       category: "project"
     },
     {

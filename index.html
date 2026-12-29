@@ -379,8 +379,16 @@
   .sd-kpi-pane{padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:radial-gradient(120% 100% at 20% 0%,color-mix(in srgb,var(--accent-soft) 80%,transparent) 0%,var(--hero) 75%);border-right:1px solid var(--block-line)}
   /* 플래그십 대표 아트워크(시안 A 범고래 제외판) + 하단 콤팩트 KPI 바 */
   .sd-art-pane{position:relative;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(110% 95% at 50% 42%,color-mix(in srgb,var(--accent-soft) 55%,transparent) 0%,#080a10 74%);border-right:1px solid var(--block-line);overflow:hidden}
+  .sd-card:not(.is-featured) .sd-art-pane{border-right:0;border-bottom:1px solid var(--block-line)}
+  .sd-card:not(.is-featured) .sd-art-svg{max-height:178px;padding:6px 14px}
   .sd-art-top{padding:18px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;position:relative;z-index:2}
   .sd-art-svg{display:block;width:100%;height:auto;padding:8px 14px;margin:auto 0}
+  /* SWIRLD 1.2.0 플래그십 3화면 쇼케이스 */
+  .sd-swirld-pane{background:radial-gradient(115% 88% at 50% 18%,rgba(128,150,224,.34) 0%,rgba(66,82,148,.16) 44%,#0b0e18 82%)}
+  .sd-swirld-phones{display:flex;align-items:flex-end;justify-content:center;gap:14px;padding:18px 22px 0;margin-top:auto}
+  .sd-swirld-phones img{width:126px;height:232px;object-fit:cover;object-position:top;border-radius:18px 18px 0 0;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 18px 34px -12px rgba(0,0,0,.7);transition:transform .35s var(--ease)}
+  .sd-swirld-phones img:nth-child(2){width:142px;height:262px;transform:translateY(-2px);z-index:2;box-shadow:0 0 0 1px rgba(173,190,255,.36),0 24px 44px -12px rgba(0,0,0,.8)}
+  .sd-card:hover .sd-swirld-phones img:nth-child(2){transform:translateY(-7px)}
   @keyframes sdPulse{0%{stroke-dashoffset:48}100%{stroke-dashoffset:0}}
   .sd-art-svg .flow-dash{stroke-dasharray:8 16;animation:sdPulse 2.4s linear infinite}
   .sd-art-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--block-line);border-top:1px solid var(--block-line)}
@@ -403,7 +411,10 @@
   .sd-head a{color:inherit} .sd-head a:hover{text-decoration:none}
   .sd-head a::after{content:"";position:absolute;inset:0;z-index:1}
   .sd-body .what{color:var(--on-block);font-size:15px;line-height:1.65}
-  .sd-go{margin-top:auto;padding-top:8px;font-size:13px;font-weight:700;color:#fff;display:inline-flex;align-items:center;gap:6px}
+  .sd-go{padding-top:2px;font-size:13px;font-weight:700;color:#fff;display:inline-flex;align-items:center;gap:6px}
+  .sd-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .sd-ext-btn{position:relative;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:var(--accent);color:#fff;font:700 12.5px/1.2 var(--sans);text-decoration:none;transition:background .2s,color .2s,transform .2s var(--ease)}
+  .sd-ext-btn:hover{background:var(--accent-2);color:#07080b;text-decoration:none;transform:translateY(-1px)}
   .sd-card:hover .sd-go{color:var(--accent-2)}
   /* 카드 내부 PIN 티저 & 해제된 심층 패널 (카드 전체 링크 위에 뜨도록 z-index:2) */
   .sd-pin-teaser{position:relative;z-index:2;margin-top:4px;padding:12px 14px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--accent-2) 45%,transparent);background:rgba(255,255,255,.025);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -433,6 +444,9 @@
   .sd-row{display:grid;grid-template-columns:40px minmax(140px,210px) auto minmax(0,1fr);align-items:start;gap:6px 18px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--text)}
   .sd-row b{color:var(--ink);font-size:15px;padding-top:2px}
   .sd-row-desc{display:grid;gap:5px;min-width:0}
+  .sd-row-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .sd-row-live{flex:none;display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font:700 11.5px/1.4 var(--sans);white-space:nowrap}
+  a.sd-row:hover .sd-row-live{background:var(--accent);color:#fff}
   .sd-row span.d{font-size:14px;color:var(--muted);line-height:1.5}
   .sd-trace{font-size:12.5px;line-height:1.48;color:var(--text);padding:5px 10px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}
   .sd-trace em{font-style:normal;font:800 11px var(--display);letter-spacing:.05em;color:var(--accent-text);margin-right:6px}
@@ -477,6 +491,9 @@
     .sd-row .sd-row-desc,.sd-row span.d{grid-column:2 / -1}
     .sd-media img{width:92px;height:152px}
     .sd-media{height:170px;gap:10px}
+    .sd-swirld-phones{gap:8px;padding:14px 14px 0}
+    .sd-swirld-phones img{width:90px;height:166px}
+    .sd-swirld-phones img:nth-child(2){width:104px;height:192px}
     .sd-pipe-grid{grid-template-columns:1fr}
   }
 
@@ -645,9 +662,12 @@
   .db-meta{font-size:12.5px;font-weight:700;color:var(--muted)}
   .db-head h1{margin-top:5px;font-size:clamp(22px,2.4vw,28px);font-weight:800;line-height:1.18;letter-spacing:-.03em}
   .db-lead{margin-top:4px;font-size:13.5px;line-height:1.48;color:var(--text)}
+  .db-head-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
   .db-head-cta{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 13px/1.2 var(--sans);cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .25s var(--ease)}
   .db-head-cta:hover{border-color:var(--accent);color:var(--accent-text);transform:translateX(2px)}
   .db-head-cta .i{width:13px;height:13px}
+  .db-ext-cta{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:700 13px/1.2 var(--sans);text-decoration:none;transition:background .2s,border-color .2s,color .2s,transform .25s var(--ease)}
+  .db-ext-cta:hover{background:var(--accent-2);border-color:var(--accent-2);color:#07080b;text-decoration:none;transform:translateY(-1px)}
 
   .db-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:14px;align-items:stretch}
   .db-vis{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -735,6 +755,27 @@
   .db-fx-msg{font-size:12.5px;line-height:1.5;font-weight:600}
   .db-fx-card.warn .db-fx-msg{color:var(--warn)}
   .db-fx-card.ok .db-fx-msg{color:#5fd08e}
+  /* SWIRLD 1.2.0 인터랙티브 여행 스카이라인 위젯 */
+  .db-sky-wrap{display:grid;gap:12px}
+  .db-sky-legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--on-block-2)}
+  .db-sky-legend b{color:#fff}
+  .db-sky-stage{position:relative;height:196px;padding:24px 16px 14px;border-radius:14px;background:linear-gradient(180deg,rgba(138,162,232,.26) 0%,rgba(220,196,178,.14) 52%,rgba(14,17,27,.82) 100%);border:1px solid var(--block-line);display:flex;align-items:flex-end;justify-content:center;gap:8px;overflow-x:auto}
+  .db-sky-col{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;border:0;background:none;padding:0;cursor:pointer;flex:0 0 auto;outline:none}
+  .db-sky-bar{position:relative;border-radius:12px 12px 4px 4px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transition:transform .22s var(--ease),box-shadow .22s var(--ease),opacity .22s}
+  .db-sky-pre{width:100%;background:rgba(255,255,255,.36);border-top:1px dashed rgba(255,255,255,.55)}
+  .db-sky-flag{font-size:14px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+  .db-sky-lbl{font:700 11px/1.1 var(--sans);color:var(--on-block-2);white-space:nowrap}
+  .db-sky-col:hover .db-sky-bar,.db-sky-col:focus-visible .db-sky-bar,.db-sky-col.on .db-sky-bar{transform:translateY(-4px);box-shadow:inset 0 0 0 1.5px #fff,0 10px 22px -8px rgba(0,0,0,.7)}
+  .db-sky-col.on .db-sky-lbl{color:#fff}
+  .db-sky-readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+  .db-sky-stat{display:grid;gap:2px}
+  .db-sky-stat small{font:800 10.5px var(--display);letter-spacing:.06em;color:var(--muted)}
+  .db-sky-stat b{font:800 14.5px/1.25 var(--display);color:var(--ink)}
+  .db-thumbs-note{font-size:11.5px;line-height:1.5;color:var(--on-block-2)}
+  .db-thumbs.is-portrait{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .db-thumbs.is-portrait .db-thumb{border-radius:14px;border-color:var(--block-line);background:#0c0f18}
+  .db-thumbs.is-portrait .db-thumb img{height:auto;aspect-ratio:9/17.5;object-fit:cover;object-position:top center}
+  @media (max-width:640px){.db-sky-readout{grid-template-columns:repeat(2,minmax(0,1fr))}.db-thumbs.is-portrait{grid-template-columns:repeat(2,minmax(0,1fr))}}
   /* 카페 Before/After + 핫스팟 */
   .db-cafe-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:14px;align-items:stretch}
   .db-cafe-mock{padding:16px 18px;border-radius:14px;background:var(--soft);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
@@ -1280,9 +1321,9 @@
     <p class="num" data-t="footer.updated" hidden></p>
   </div>
 </footer>
-<script src="content/common.js?v=1798167298"></script>
-<script src="content/ko.js?v=1798167298"></script>
-<script src="content/en.js?v=1798167298"></script>
+<script src="content/common.js?v=1798600002"></script>
+<script src="content/ko.js?v=1798600002"></script>
+<script src="content/en.js?v=1798600002"></script>
 <script>
 (function(){
   "use strict";
@@ -2443,16 +2484,84 @@
     if(kind === "swirld-fx"){
       var hd2 = el("div","db-proof-head");
       var hl2 = el("div");
-      hl2.appendChild(el("span","db-k", "INTERACTIVE FX COST SIMULATOR"));
-      hl2.appendChild(el("h2", null, isKo ? "3,000 CZK를 58.5원에 환전하고 마트에서 300 CZK를 썼다면?" : "Exchanged 3,000 CZK at 58.5 KRW, then spent 300 CZK — what did it really cost?"));
+      var k2 = el("span","db-k");
+      var t2 = el("h2");
+      hl2.appendChild(k2); hl2.appendChild(t2);
       hd2.appendChild(hl2);
-      var ctrl = el("div","db-fx-ctrl");
-      var fl = el("label", null, isKo ? "오늘 환율" : "Today's rate"); fl.setAttribute("for","sw-fx-range");
+      var seg2 = el("div","db-seg");
+      var bSky = el("button", null, isKo ? "여행 스카이라인" : "Travel Skyline"); bSky.type = "button";
+      var bFx = el("button", null, isKo ? "환전 원가" : "FX Batch Cost"); bFx.type = "button";
+      seg2.appendChild(bSky); seg2.appendChild(bFx);
+      hd2.appendChild(seg2);
+      box.appendChild(hd2);
+
+      // 탭 1: 여행 스카이라인 시각 은유 (v1.2.0)
+      var skyPane = el("div","db-sky-wrap");
+      var leg = el("div","db-sky-legend");
+      leg.innerHTML = isKo
+        ? '<span><b>너비</b> = 여행 일수</span><span><b>높이</b> = 하루 평균 지출</span><span><b>색</b> = 나라</span><span><b>아래 옅은 층</b> = 출발 전 사전 결제</span><span>· 가상 인물 예시</span>'
+        : '<span><b>Width</b> = trip days</span><span><b>Height</b> = daily average spend</span><span><b>Color</b> = country</span><span><b>Light base</b> = pre-departure booking</span><span>· Demo persona</span>';
+      skyPane.appendChild(leg);
+
+      var trips = [
+        {flag:"🇦🇹", ko:"빈", en:"Vienna", days:2, daily:182000, pre:0.32, col:"#e67676"},
+        {flag:"🇩🇪", ko:"베를린", en:"Berlin", days:4, daily:241000, pre:0.38, col:"#f0b857"},
+        {flag:"🇫🇷", ko:"파리", en:"Paris", days:5, daily:342000, pre:0.44, col:"#75a8f6"},
+        {flag:"🇨🇿", ko:"프라하", en:"Prague", days:2, daily:128000, pre:0.18, col:"#73b9e8"},
+        {flag:"🇪🇸", ko:"바르셀로나", en:"Barcelona", days:6, daily:268000, pre:0.41, col:"#ee8b74"},
+        {flag:"🇮🇹", ko:"로마 · 피렌체", en:"Rome · Florence", days:5, daily:294000, pre:0.36, col:"#6fcf97"},
+        {flag:"🇬🇧", ko:"런던", en:"London", days:4, daily:388000, pre:0.46, col:"#7d94e6"}
+      ];
+      var stage = el("div","db-sky-stage");
+      var readout = el("div","db-sky-readout");
+      function mkStat(lbl){
+        var st = el("div","db-sky-stat"); st.appendChild(el("small", null, lbl));
+        var b = el("b","num"); st.appendChild(b); readout.appendChild(st); return b;
+      }
+      var rCity = mkStat(isKo ? "선택한 여행" : "SELECTED TRIP");
+      var rWidth = mkStat(isKo ? "너비 · 기간" : "WIDTH · DAYS");
+      var rHeight = mkStat(isKo ? "높이 · 하루 평균" : "HEIGHT · DAILY AVG");
+      var rPre = mkStat(isKo ? "사전 결제 비중" : "PRE-DEPARTURE SHARE");
+
+      var skyBtns = [];
+      trips.forEach(function(tr, idx){
+        var btn = el("button","db-sky-col"); btn.type = "button";
+        var fl = el("span","db-sky-flag", tr.flag);
+        var wPx = Math.round(28 + tr.days * 10);
+        var hPx = Math.round((tr.daily / 400000) * 124);
+        var bar = el("span","db-sky-bar");
+        bar.style.width = wPx + "px"; bar.style.height = hPx + "px";
+        bar.style.background = "linear-gradient(180deg," + tr.col + " 0%," + tr.col + "cc 100%)";
+        var pre = el("span","db-sky-pre");
+        pre.style.height = Math.round(tr.pre * 100) + "%";
+        bar.appendChild(pre);
+        var lb = el("span","db-sky-lbl", isKo ? tr.ko : tr.en);
+        btn.appendChild(fl); btn.appendChild(bar); btn.appendChild(lb);
+        function pick(){
+          skyBtns.forEach(function(x, j){ x.classList.toggle("on", j === idx); });
+          rCity.textContent = tr.flag + " " + (isKo ? tr.ko : tr.en);
+          rWidth.textContent = tr.days + (isKo ? "일" : " days");
+          rHeight.textContent = "₩" + tr.daily.toLocaleString() + (isKo ? "/일" : "/day");
+          rPre.textContent = Math.round(tr.pre * 100) + (isKo ? "% (항공·숙소)" : "% (flights/stays)");
+        }
+        btn.addEventListener("click", pick);
+        btn.addEventListener("mouseenter", pick);
+        skyBtns.push(btn);
+        stage.appendChild(btn);
+      });
+      skyPane.appendChild(stage);
+      skyPane.appendChild(readout);
+      skyBtns[2].click();
+      box.appendChild(skyPane);
+
+      // 탭 2: 기존 환전 원가 시뮬레이터
+      var fxPane = el("div"); fxPane.style.display = "grid"; fxPane.style.gap = "12px";
+      var ctrl = el("div","db-fx-ctrl"); ctrl.style.justifySelf = "start";
+      var fl2 = el("label", null, isKo ? "오늘 환율" : "Today's rate"); fl2.setAttribute("for","sw-fx-range");
       var inp = document.createElement("input"); inp.type = "range"; inp.id = "sw-fx-range"; inp.min = "54"; inp.max = "68"; inp.step = "0.5"; inp.value = "63.5";
       var fval = el("b","num","63.5");
-      ctrl.appendChild(fl); ctrl.appendChild(inp); ctrl.appendChild(fval);
-      hd2.appendChild(ctrl);
-      box.appendChild(hd2);
+      ctrl.appendChild(fl2); ctrl.appendChild(inp); ctrl.appendChild(fval);
+      fxPane.appendChild(ctrl);
 
       var fg = el("div","db-fx-grid");
       var cW = el("div","db-fx-card warn"), rW1 = el("div","db-fx-row");
@@ -2466,7 +2575,8 @@
       cO.appendChild(rO1);
       cO.appendChild(el("p","db-fx-msg", isKo ? "환율이 변해도 실제 환전 원가 ₩17,550 그대로 고정 · 정수 저장으로 반올림 오차 0원." : "Stays locked at the exact ₩17,550 batch cost regardless of rate swings · 0 rounding drift."));
       fg.appendChild(cW); fg.appendChild(cO);
-      box.appendChild(fg);
+      fxPane.appendChild(fg);
+      box.appendChild(fxPane);
 
       function syncFx(){
         var r = parseFloat(inp.value), actual = 17550, wrong = Math.round(300 * r), diff = wrong - actual;
@@ -2480,9 +2590,24 @@
       inp.addEventListener("input", syncFx);
       syncFx();
 
+      function setSwTab(m){
+        var isSky = m === "sky";
+        bSky.className = isSky ? "on-accent" : "";
+        bFx.className = isSky ? "" : "on-accent";
+        skyPane.style.display = isSky ? "grid" : "none";
+        fxPane.style.display = isSky ? "none" : "grid";
+        k2.textContent = isSky ? "VISUAL ENCODING · TRAVEL SKYLINE (v1.2.0)" : "INTERACTIVE FX COST SIMULATOR";
+        t2.textContent = isSky
+          ? (isKo ? "설명 글 없이 건물 모양만으로 여행 기간과 하루 씀씀이를 비교" : "Comparing trip duration and daily spend at a glance — no prose clutter")
+          : (isKo ? "3,000 CZK를 58.5원에 환전하고 마트에서 300 CZK를 썼다면?" : "Exchanged 3,000 CZK at 58.5 KRW, then spent 300 CZK — what did it really cost?");
+      }
+      bSky.addEventListener("click", function(){ setSwTab("sky"); });
+      bFx.addEventListener("click", function(){ setSwTab("fx"); });
+      setSwTab("sky");
+
       if(pics.shots && pics.shots.length){
         var ptitle = (L().activities[a.id] || {}).photosTitle || T.photos[lang];
-        var th = el("div","db-thumbs");
+        var th = el("div","db-thumbs is-portrait");
         pics.shots.slice(0, 6).forEach(function(n, si){
           var tb = el("button","db-thumb"); tb.type = "button";
           tb.setAttribute("aria-label", ptitle + " " + (si + 1));
@@ -2492,6 +2617,9 @@
           th.appendChild(tb);
         });
         box.appendChild(th);
+        box.appendChild(el("p","db-thumbs-note", isKo
+          ? "※ 가상 인물(주은) 예시 데이터 화면입니다. 전체 경로의 도시 상세 지도는 OpenFreeMap(© OpenStreetMap 기여자, OpenMapTiles)을 사용합니다."
+          : "Demo screens with fictional persona data. City-level route playback uses OpenFreeMap (© OpenStreetMap contributors, OpenMapTiles)."));
       }
       return box;
     }
@@ -2598,12 +2726,21 @@
     if(br.headline) tw.appendChild(rich("p","db-lead", br.headline));
     head.appendChild(tw);
 
+    var headActs = el("div","db-head-acts");
+    (pn.links || []).forEach(function(lk){
+      if(!lk || !lk.href) return;
+      var ext = el("a","db-ext-cta", lk.t + " ↗");
+      ext.href = lk.href;
+      if(!lk.href.startsWith("#")){ ext.target = "_blank"; ext.rel = "noopener"; }
+      headActs.appendChild(ext);
+    });
     var ctaTop = el("button","db-head-cta");
     ctaTop.type = "button";
     ctaTop.appendChild(document.createTextNode(isKo ? "상세 기록 (줄글)" : "Full story"));
     ctaTop.appendChild(icon("ic-arrow"));
     ctaTop.addEventListener("click", onOpenFull);
-    head.appendChild(ctaTop);
+    headActs.appendChild(ctaTop);
+    head.appendChild(headActs);
     wrap.appendChild(head);
 
     // 신형 브리프: 인터랙티브 증거(proof) 또는 결정 원장(ledger)이 있으면 긴 줄글 없는 1-Page 구성
@@ -2645,6 +2782,13 @@
       var fb = el("div","db-footbar");
       fb.appendChild(el("p", null, br.lesson ? "“" + br.lesson + "”" : (isKo ? "전체 배경과 세부 과정은 상세 기록에서 확인하실 수 있습니다." : "Open the full case study for complete context.")));
       var fa = el("div","db-footbar-acts");
+      (pn.links || []).forEach(function(lk){
+        if(!lk || !lk.href) return;
+        var ext2 = el("a","db-ext-cta", lk.t + " ↗");
+        ext2.href = lk.href;
+        if(!lk.href.startsWith("#")){ ext2.target = "_blank"; ext2.rel = "noopener"; }
+        fa.appendChild(ext2);
+      });
       var bFull = el("button","db-head-cta"); bFull.type = "button";
       bFull.appendChild(document.createTextNode(isKo ? "상세 기록 (줄글) 보기" : "Read full story"));
       bFull.appendChild(icon("ic-arrow"));
@@ -3469,7 +3613,32 @@
       SIDE.cards.forEach(function(c){
         var t = (P.cards || {})[c.id] || {}, a = ACT[byId(c.id)];
         var card = el("article", c.featured ? "sd-card is-featured" : "sd-card");
-        if(c.visual === "orca-pipeline"){
+        if(c.visual === "swirld-showcase"){
+          var sp = el("div","sd-art-pane sd-swirld-pane");
+          var st = el("div","sd-art-top");
+          var schips = el("div","sd-chips");
+          schips.appendChild(sdStatus(c.status));
+          if(c.pinDeepDive) schips.appendChild(el("span","sd-st prep", LB.pinTag || "PIN"));
+          st.appendChild(schips);
+          var sdt = el("span","meta num", c.updated.replace(/-/g, "."));
+          sdt.style.color = "var(--on-block-2)"; sdt.style.fontSize = "12px";
+          st.appendChild(sdt);
+          sp.appendChild(st);
+          var ph = el("div","sd-swirld-phones");
+          (c.shots || []).slice(0, 3).forEach(function(n){ var im = el("img"); im.src = imgSrc(n); im.alt = ""; im.loading = "lazy"; ph.appendChild(im); });
+          sp.appendChild(ph);
+          if((c.kpis || []).length){
+            var sk = el("div","sd-art-kpis");
+            c.kpis.forEach(function(item){
+              var ki = el("div","sd-art-kpi");
+              ki.appendChild(el("b","num", item.v));
+              ki.appendChild(el("span", null, (P.kpis && P.kpis[item.k]) || item.k));
+              sk.appendChild(ki);
+            });
+            sp.appendChild(sk);
+          }
+          card.appendChild(sp);
+        } else if(c.visual === "orca-pipeline"){
           var ap = el("div","sd-art-pane");
           var at = el("div","sd-art-top");
           var chips = el("div","sd-chips");
@@ -3530,7 +3699,18 @@
         [[LB.decision, t.decision], [LB.result, t.result]].forEach(function(r){ if(!r[1]) return; dl.appendChild(el("dt", null, r[0])); dl.appendChild(el("dd", null, r[1])); });
         body.appendChild(dl);
         if(c.pinDeepDive && c.featured) body.appendChild(renderSecretBox(c.id, false));
-        body.appendChild(el("span","sd-go", (LB.go || T.detail[lang]) + " →"));
+        var ft = el("div","sd-foot");
+        ft.appendChild(el("span","sd-go", (LB.go || T.detail[lang]) + " →"));
+        var cLinks = (panelOf(c.id) || {}).links || [];
+        cLinks.forEach(function(lk){
+          if(!lk || !lk.href) return;
+          var eb = el("a","sd-ext-btn", lk.t + " ↗");
+          eb.href = lk.href;
+          if(!lk.href.startsWith("#")){ eb.target = "_blank"; eb.rel = "noopener"; }
+          eb.addEventListener("click", function(e){ e.stopPropagation(); });
+          ft.appendChild(eb);
+        });
+        body.appendChild(ft);
         card.appendChild(body); cg.appendChild(card);
       });
       root.appendChild(cg);
@@ -3546,7 +3726,10 @@
         row.appendChild(el("b", null, t.name));
         row.appendChild(sdStatus(it.status));
         var desc = el("div","sd-row-desc");
-        desc.appendChild(el("span","d", t.d));
+        var topLine = el("div","sd-row-top");
+        topLine.appendChild(el("span","d", t.d));
+        if(it.href) topLine.appendChild(el("span","sd-row-live", lang === "ko" ? "사이트 열기 ↗" : "Visit ↗"));
+        desc.appendChild(topLine);
         if(t.trace){
           var tr = el("div","sd-trace");
           tr.appendChild(el("em", null, lang === "ko" ? "결정" : "DECISION"));

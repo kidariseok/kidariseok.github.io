@@ -85,34 +85,35 @@ SITE.en = {
       },
       cardsHead: "Featured projects", cardsSub: "Core builds verified through shipping, live adoption, and cost optimization",
       labels: {decision: "KEY DECISION", result: "VERIFIED OUTCOME", go: "Read the full record", pinTag: "PIN deep-dive", pinCta: "Unlock live flows & forensics with PIN", asIs: "AS-IS Bottleneck", toBe: "TO-BE Optimization", tradeoff: "Trade-off Call"},
-      kpis: {bots: "Blog Fleet (SNS $0)", tests: "Shared CLI Tests Pass", audit: "Sessions Audited (8,054 Calls)"},
+      kpis: {swirldVer: "App Store (1.1 Live · 1.2 Review)", swirldTests: "Automated Tests · Cross-Model Audit", swirldFigma: "Figma Components · Contrast Pass", bots: "Blog Fleet (SNS $0)", tests: "Shared CLI Tests Pass", audit: "Sessions Audited (8,054 Calls)"},
       cards: {
-        "orca-pipeline-opt": {
-          meta: "AI Systems · Multi-Agent Ops · Optimization",
-          what: "Audited 264 live sessions across 3 multi-agent content & blog pipelines, then verified which optimizations preserved quality and rolled back those that did not.",
-          decision: "Rolled back local LLM & full templating after empirical quality drops; kept shared CLIs, 5→3 bot merge, $0 OS cron, and long-form/shorts split.",
-          result: "5→3 bots consolidated · $0 daily SNS cron · 105/105 CLI tests passing · evidence-based quality vs cost boundaries locked.",
-          pinHint: "Live channel names, 164-video archive, current bot policies (as of 22 Dec), and FigJam boards unlock via Recruiter PIN."
-        },
         swirld: {
-          meta: "iOS · Web Product",
-          what: "Planned and shipped a multi-currency exchange-student budget app to the App Store, now undergoing a December UI overhaul.",
-          decision: "Locked integer minor units + per-batch KRW cost in the initial schema; added Gray System redesign and iOS shortcut intake in Dec.",
-          result: "Shipped free on the App Store in 16 days · validated against 120 app schemas · v2 redesign branch active.",
-          pinHint: "28-point v2 Founder decision ledger and iOS 27 on-device notification intake architecture unlock via Recruiter PIN."
+          meta: "iOS Product · Data Visualization · Design System",
+          what: "A multi-currency exchange-student budget app tracking actual exchange-batch costs, upgraded in v1.2.0 with a Travel Skyline visualization, hybrid route map, and Sky-layer Figma design system.",
+          decision: "Locked integer batch-cost ledger + zero-prose Travel Skyline encoding (width=days, height=daily avg) + cross-model external audit (21→13 fixes) before v1.2.0 submission.",
+          result: "App Store v1.0 (16 days) → v1.1.0 live · v1.2.0 submitted (28 Dec) · 2,090 automated tests · 347 Figma components & 27/27 WCAG contrast pass.",
+          pinHint: "Founder decision ledger, cross-model audit details, and iOS 27 on-device shortcut architecture unlock via Recruiter PIN."
+        },
+        "orca-pipeline-opt": {
+          meta: "AI Systems · Multi-Agent Ops · Visual Storytelling",
+          what: "Audited 264 live sessions across 3 multi-agent content & blog pipelines, rolling back quality-degrading shortcuts while codifying visual metaphor & honest-chart standards.",
+          decision: "Rolled back local LLM & full templating after empirical quality drops; kept shared CLIs, 5→3 bot merge, $0 OS cron, and conceptual-metaphor / axis-break chart rules.",
+          result: "5→3 bots consolidated · $0 daily SNS cron · 105/105 CLI tests passing · 60fps capture & conceptual-metaphor storytelling specs.",
+          pinHint: "Live channel names, 164-video archive, current bot policies (as of 22 Dec), and FigJam boards unlock via Recruiter PIN."
         },
         "cafe-menubook-redesign": {
           meta: "Web UI/UX · Live Adoption",
           what: "Audited and redesigned a local specialty cafe's QR menu in read-only isolation, delivering an AI-ready handoff pack adopted across 3 branches.",
           decision: "Restructured 17 flat tabs into 4 groups, replaced 11 EventSource streams with 1 Firebase SDK link, pivoted to an AI-ready pack.",
           result: "Verified in an isolated sandbox (87/87 tests pass) · proposed design tone adopted across all 3 live stores.",
-          pinHint: "87-test sandbox checklist and 4-part AI-ready handoff pack details unlock via Recruiter PIN (store identity stays anonymized)."
+          pinHint: "Live sandbox prototype link, 87-test checklist, and 4-part AI-ready handoff pack details unlock via Recruiter PIN (store identity stays anonymized)."
         }
       },
       listHead: "Other projects", listSub: "Live services, pre-launch work, and experiments with 1-line decision traces",
       list: {
         endofyear: {name: "Who Was I to You This Year", d: "An interactive year-end web service where friends' picks generate a 2027 sheep character.", trace: "Dropped sheep-first hook after Reels A/B/C drop-off analysis → question-led opener + GA4 UTM whitelist"},
         trendnow: {name: "trend.now", d: "An AI, tech & field-review blog/Instagram channel run via 3 consolidated bots, a single SSOT policy, and automated linters.", trace: "Unified 10 policy conflicts into 1 SSOT → 5→3 bots · 19:30 LaunchAgent ($0) · 22 Dec humanizer linter rule"},
+        macmini: {name: "Mac mini 3D Concept Page", d: "An interactive Three.js scroll experience built from a 17-part Blender model with a 24-hour lighting curve.", trace: "Stripped lab/comparison chrome → single scroll narrative with 24h daylight curve & dark end card"},
         vault: {name: "Shared knowledge vault (Obsidian)", d: "A shared memory repository read first by multiple AI coding agents so hubs and decisions stay aligned.", trace: "Unified 997 sessions & 377 notes into one vault with a token-saving lookup order (hub → summary → body)"},
         fightshoot: {name: "FIGHTSHOOT", d: "A vertical card defense game inspired by military life, with a live web demo.", trace: "Pivoted shooter → vertical card defense · fixed rule loophole via auto-play bot + push-block approval guard"},
         editor: {name: "Local video editor", d: "A local Electron video editor driven by AI for timeline assembly while I handle fine tuning.", trace: "Audited 55 reference screens → locked large preview + slim timeline layout with zero UI cloning"}
@@ -315,7 +316,7 @@ SITE.en = {
         {"k":"02 · Optimizations kept","toc":"Kept optimizations","h":"I moved zero-regression deterministic work into shared CLIs and OS schedulers."},
         {"p":"To eliminate structural waste without compromising creative or editorial standards, I kept only the changes that held up under live production review."},
         {"cmp":[{"n":"AS-IS","t":"Monolithic sessions · copied scripts · 5 bots","d":"Up to 1,086K context accumulation, 190+ copied scripts, 10 conflicting bot rules, idle daily LLM crons"},{"n":"CURRENT","t":"Shared CLIs · 3 bots · OS cron · format split","d":"3 shared CLIs (105/105 tests), 1 SSOT across 3 bots, $0 19:30 LaunchAgent, Opus v4.2 long-form vs Gemini solo shorts"}]},
-        {"cards":[{"n":"01","t":"Shared CLIs & 60fps Capture","d":"Consolidated ad-hoc scripts into shared CLIs (short-form CLI, long-form CLI, blog-tools) and automated Puppeteer+FFmpeg 60fps capture (rec_kit)."},{"n":"02","t":"5 → 3 Bot Merge & $0 Cron","d":"Consolidated 5 blog bots into 3 mode-based bots (-40%) and moved 19:30 Instagram publishing to macOS LaunchAgent ($0 LLM tokens)."},{"n":"03","t":"Format-Split Flows (20 Dec)","d":"Kept Opus v4.2 for quality-critical long-form while splitting standalone shorts into a fast Gemini-only flow sharing the same capture/assembly CLIs."},{"n":"04","t":"Spend Guards & Humanizer Linter","d":"Enforced strict spend-approval rules, banned AI-generated company logos, and added anti-AI-filler lint rules (lint_humanizer.py) across all bots."}]},
+        {"cards":[{"n":"01","t":"Shared CLIs & 60fps Capture","d":"Consolidated ad-hoc scripts into shared CLIs (short-form CLI, long-form CLI, blog-tools) and automated Puppeteer+FFmpeg 60fps capture (rec_kit)."},{"n":"02","t":"5 → 3 Bot Merge & $0 Cron","d":"Consolidated 5 blog bots into 3 mode-based bots (-40%) and moved 19:30 Instagram publishing to macOS LaunchAgent ($0 LLM tokens)."},{"n":"03","t":"Format-Split Flows (20 Dec)","d":"Kept Opus v4.2 for quality-critical long-form while splitting standalone shorts into a fast Gemini-only flow sharing the same capture/assembly CLIs."},{"n":"04","t":"Visual Metaphors, Honest Charts & Linter","d":"Added spend-approval guards and an anti-AI-filler linter (lint_humanizer.py), plus conceptual-metaphor staging (water/tank/meter/vault) and explicit y-axis break rules (y=80) in tech long-form specs."}]},
         {"k":"03 · Rolled back after testing","toc":"Quality rollbacks","h":"I excluded local LLM, local TTS, and heavy templating after empirical quality failures."},
         {"p":"On 18 Dec I deployed a full local MLX stack on Apple M6 32GB and dry-ran only the assembly and QA steps (18 calls), with the script and voice already final. On <b>19 Dec, inspecting the actual output revealed clear quality drops</b>, so I rolled back those shortcuts rather than shipping degraded work."},
         {"checks":["Local LLM (Qwen3-30B-A3B, 63–69 tok/s): missed 2/12 subtle conditional fact-check errors and produced 9 scene-spec timing/key errors → excluded from production","Local TTS (Qwen3-TTS 1.7B, self-recorded): 3-min stress test surfaced 2/12 chunk tail-clipping & pitch drift → kept Gemini TTS primary, local isolated as overflow fallback","70% Scene-Kit templating: first v4 render looked flat compared to bespoke motion → restricted templates to TOC/outro chrome and restored Opus v4.2 for motion","Local BGM (Stable Audio 3): fast 0.65–2.7s loops but simpler texture → restored Codex for long-form, limited local BGM to shorts/tests"]},
@@ -384,46 +385,50 @@ SITE.en = {
     },
     "swirld": {
       "title": "SWIRLD",
-      "org": "Side project · iOS app",
-      "summary": "Planned a multi-currency budget app while preparing for an exchange in Czechia, shipping to the App Store in 16 days with AI agents writing the code.",
-      "short": "Planned a multi-currency budget app for exchange students and shipped it with AI agents in 16 days",
-      "panel": {"role":"Planning · core design decisions · release QA (AI agents wrote the code)","where":"iOS App Store · web beta","scale":"Expo · React Native · Supabase","result":"Released free on the Korean App Store (18 Nov 2026) · v2 UI overhaul active","key":"16 days"},
+      "org": "Side project · iOS Product · Data Visualization",
+      "summary": "Planned and shipped a multi-currency exchange-student budget app (v1.0 in 16 days → v1.1.0 live), then submitted v1.2.0 featuring a Travel Skyline visualization, hybrid route map, and a 347-component Figma system.",
+      "short": "Exchange-student iOS budget app with locked batch-FX accounting, Travel Skyline visualization & Sky-layer design system",
+      "panel": {"role":"Product spec · visual encoding · design-system governance · cross-model audit (AI agents wrote the code)","where":"iOS App Store","scale":"Figma · Expo · React Native · Supabase · MapLibre","result":"v1.0 (18 Nov) → v1.1.0 live · v1.2.0 submitted (28 Dec) · 2,090 tests · 347 Figma components & 27/27 contrast","key":"v1.2.0","links":[{"t":"View on App Store","href":"https://apps.apple.com/kr/app/id6835462190"}]},
       "brief": {
         "proof": "swirld-fx",
-        "headline": "Planned and shipped a multi-currency exchange-student budget app locked to actual exchange-batch costs, releasing on the App Store in 16 days.",
+        "headline": "A multi-currency iOS budget app for exchange students locking actual exchange-batch costs, upgraded in v1.2.0 with a Travel Skyline visual metaphor, hybrid route playback, and a code-verified Figma design system.",
         "metrics": [
-          {"k": "SHIP SPEED", "v": "16 Days to App Store", "sub": "24-page operating manual first → free release (18 Nov 2026)", "hi": true},
-          {"k": "DATA MODEL", "v": "Integer · Locked Cost", "sub": "Audited 120 app schemas → kept Supabase + integer units"},
-          {"k": "V2 OVERHAUL", "v": "28 Calls · 9-Color UI", "sub": "Dec Gray System redesign · iOS 27 on-device intake spec"}
+          {"k": "SHIPPED → v1.2.0", "v": "v1.1 Live · v1.2 Review", "sub": "Shipped v1.0 in 16 days (18 Nov) → submitted v1.2.0 (28 Dec)", "hi": true},
+          {"k": "VISUAL & DESIGN SYSTEM", "v": "347 Figma · 27/27 Contrast", "sub": "Travel Skyline encoding · hybrid route map · 109 values code-verified"},
+          {"k": "QUALITY & AUDIT", "v": "2,090 Tests · External Audit", "sub": "Independent cross-model audit found 21 issues → 13 fixed & re-verified"}
         ],
         "ledgerLabel": "Decisions I made",
         "ledger": [
-          {"d": "11.04", "fork": "Recalculating past spending at today's rate", "call": "Locked KRW cost at the time of exchange", "why": "Past spending stays put when rates move"},
-          {"d": "11.16", "fork": "Tempted to swap the DB 2 days before launch", "call": "Kept the existing DB", "why": "Compared 120 apps; the real risk was no backups"},
-          {"d": "12.09", "fork": "28 review questions for the v2 redesign", "call": "Overrode 2 of the recommendations", "why": "Split food from cafe; lifted the new-feature freeze"}
+          {"d": "11.04", "fork": "Recalculating past spending at today's rate", "call": "Locked KRW cost at the time of exchange", "why": "Past spending stays intact when rates move"},
+          {"d": "12.27", "fork": "Prose summaries vs visual encoding in trip analytics", "call": "Removed prose, adopted Travel Skyline", "why": "Width (days), height (daily avg) & color (country) compare at a glance"},
+          {"d": "12.28", "fork": "Shipping AI-written v1.2.0 directly to review", "call": "Ordered cross-model external audit first", "why": "Caught 13 issues incl. -1 KRW refund drift & iCloud route backup leak"},
+          {"d": "12.29", "fork": "Figma components drifting from production code", "call": "Verified 109 values & 84 swatches against v1.2.0", "why": "Locked 347 components & 27/27 WCAG contrast pass as single source"}
         ],
         "lessonLabel": "Core Principle",
-        "lesson": "Anchoring one concrete user scene ('300 out of 3,000 koruna') into the very first schema kept multi-agent speed from drifting."
+        "lesson": "Locking data rules, visual encodings, and design tokens first—then auditing with an independent model—turns AI coding speed into durable product quality."
       },
       "body": [
-        {"lead":"SWIRLD · A multi-currency budget app built around your actual exchange rates"},
-        {"p":"A multi-currency budget app for recording and reviewing living and travel expenses <b>at the rate you actually exchanged at</b>. I handled problem definition, core decisions and release QA while delegating implementation to AI agents (Claude Code, Codex and Antigravity), shipping to the App Store in 16 days."},
-        {"k":"01 · Why","h":"Money spent across currencies never lined up with what I actually exchanged."},
-        {"p":"It began with a single question while preparing for my exchange in Czechia: <b>“If I exchange 3,000 koruna and spend 300 at the supermarket, how much was that 300 in won at the rate I actually got?”</b> Most budget apps recalculate past spending with today's rate, so they could not answer what I had truly spent."},
-        {"k":"02 · First attempt","h":"Before any code, I set two baselines: how AI works and how money is stored."},
-        {"p":"On day one (2 Nov), before writing a line of code, I drafted a 24-page <b>operating manual for a one-person AI company</b> - defining how I set direction while AI agents work like departments, complete with owners, reviewers, hand-offs and PR templates. Two days later, to protect the core question above, the first schema locked in “integer amounts only, no floats” and recorded the won cost of every exchange batch."},
-        {"k":"03 · Where it got stuck","h":"Right before launch, build, review and data-safety blockers surfaced."},
-        {"boxes":["iOS builds repeatedly froze inside the iCloud-synced folder.","App Store review required a demo account with realistic usage data.","With launch ahead, the current database setup and lack of backups remained a risk."]},
-        {"k":"04 · Fix and what I dropped","h":"I re-checked the data model with research and cleared each launch blocker."},
-        {"cmp":[{"t":"Dropped · float amounts, recalculated at today's rate","d":"Rounding errors accumulate and past spending shifts whenever rates move"},{"t":"Kept · integer minor units, won cost per exchange batch","d":"The actual won amount recorded that day stays intact without drift"}]},
-        {"p":"Two days before launch (16 Nov), I compared the data structures of 120 apps across 12 categories and confirmed I should <b>keep</b> the current setup (Supabase + integer amounts) - finding that the real risk was missing backups, not database size. I resolved the frozen iOS builds by running the exact same commit outside the iCloud folder. For app review, I prepared a demo account populated with wallets, expenses and trips, and the app passed review."},
-        {"k":"05 · How I worked with AI","h":"I set the rules and reviewed the release; AI handled the code."},
-        {"roles":{"tl":"AI agents","ml":"MY CONTRIBUTION","team":["App screens and server implementation","Writing and running tests","Preparing store submission materials"],"mine":["Problem definition and product spec","Money and exchange-rate storage decisions","AI roles and hand-off rules","Review demo account setup and release QA"]}},
-        {"p":"I did not write the code myself. Instead, I focused on locking down the product spec, money rules and hand-off standards so the agents stayed aligned, then verifying the app and review flow myself before launch."},
-        {"k":"06 · Looking back","h":"One concrete question kept the architecture steady."},
-        {"p":"Because the ‘300 out of 3,000 koruna’ scene was concrete, the core money rules held steady even with multiple AI agents writing the code. Looking back, locking those rules into documents and schema before coding is what kept the 16-day build on track. Next, I plan to put proper backups in place as I prepare for the public beta."},
-        {"link":"View on the App Store","href":"https://apps.apple.com/kr/app/id6835462190"},
-        {"link":"Product page","href":"https://swirld.vercel.app/about.html"}
+        {"lead":"SWIRLD · From locked exchange-batch accounting to Travel Skyline visualization, a 347-component Figma system, and cross-model audits"},
+        {"p":"A multi-currency iOS budget app for exchange students that tracks living and travel expenses <b>at the actual rate exchanged</b> and turns a semester of spending and travel into visual recaps. After shipping v1.0 to the Korean App Store in 16 days (18 Nov 2026) and releasing v1.1.0, I submitted <b>v1.2.0 (build 8)</b> on 28 Dec with a <b>Travel Skyline visualization, Whole Route hybrid map, Sky-layer Gray design system, and iOS 27+ payment notification shortcuts</b>."},
+        {"facts":["v1.1.0 live on App Store · v1.2.0 in review","Travel Skyline · Whole Route hybrid map","347 Figma components · 109 code-verified values · 27/27 contrast","2,090 automated tests · cross-model external audit"]},
+        {"k":"01 · Problem & ledger rules","toc":"Problem & ledger","h":"I stopped exchange-rate swings from rewriting past spending."},
+        {"p":"It started with one concrete question while preparing for my exchange in Czechia: <b>“If I exchange 3,000 koruna and spend 300 at the supermarket, how much was that 300 in won at the rate I actually got?”</b> On day one (2 Nov) I wrote a 24-page operating manual before any code, and two days later locked the first schema to integer minor units (no floats) and per-batch FIFO KRW cost."},
+        {"cmp":[{"t":"Dropped · float amounts, recalculated at today's rate","d":"Rounding errors accumulate and past spending shifts whenever rates move"},{"t":"Kept · integer minor units, locked exchange-batch cost","d":"Separates confirmed cost, reference-rate estimates (≈) and pending items so uncertainty stays visible"}]},
+        {"k":"02 · Data visualization & route map (v1.2.0)","toc":"Visualization & map","h":"I turned travel budgets and paths into a Skyline metaphor and hybrid map."},
+        {"p":"For v1.2.0, instead of dense tables and explanatory paragraphs, I designed two visual representations so students can compare trips and replay a semester at a glance. I stripped explanatory prose from analytics so the visual encoding carries the meaning directly."},
+        {"cards":[{"n":"SKYLINE","t":"Travel Skyline visual metaphor","d":"Each trip stands as a building: width encodes trip days, height encodes daily average spend, color encodes country, and a lighter base marks pre-departure bookings—showing the daily-vs-living ratio immediately."},{"n":"ROUTE","t":"Whole Route hybrid map playback","d":"Parses a user-exported Google Timeline JSON strictly on-device to replay semester travel. Uses a custom sky map at country scale, blends OpenFreeMap tiles at city scale, and falls back within 4 seconds offline."},{"n":"PRIVACY","t":"Home masking & backup exclusion","d":"Requests no location permission and never uploads timeline coordinates to servers. Masks around the home area and excludes route files from iCloud backup via a fail-closed Swift module."}]},
+        {"k":"03 · Sky-layer design system & Figma governance","toc":"Design system","h":"I reconciled 347 Figma components 1:1 against production v1.2.0 code."},
+        {"p":"Moving away from the initial dark theme, I redesigned the app around a bright <b>Sky-layer Gray</b> palette where sky gradients sit only at the top and selecting a card theme adapts the app's accent color (44 landscapes, 95 illustrations). On 29 Dec I consolidated 8 Figma pages into 4 canonical pages and built a dedicated Design Principles board."},
+        {"checks":["Organized 132 top-level frames, 347 components, and 4,919 instances with 0 broken links","Cross-checked 109 design values and 84 color/radius/shadow swatches directly against v1.2.0 code (ec880fe)","Documented 7 principles, 16 component usage rules, and 8 Do/Don'ts; passed 27/27 WCAG contrast checks","Added iOS 27+ user-confirmed payment notification shortcuts and formula-injection-safe 10-column CSV export"]},
+        {"k":"04 · Cross-model external audit","toc":"External audit","h":"Before submitting v1.2.0, I had a different AI model audit the codebase independently."},
+        {"p":"Because a single coding agent can miss its own blind spots, right before submission (28 Dec) I spun up an isolated audit worktree and tasked <b>Antigravity (read-only, no edits)</b> to audit code written by Claude Code across accounting, auth, privacy, and UI—uncovering 21 findings."},
+        {"boxes":["Reproduced and fixed a -1 KRW net-spend drift when canceling and re-issuing partial refunds (FC-06)","Hardened Apple/Kakao account deletion so OAuth tokens are always revoked before deletion (Guideline 5.1.1(v))","Blocked route files from leaking into iCloud backups via a native fail-closed Swift module","Fixed and re-verified 13 findings; passed 2,090 automated tests and 19/19 UI checks before submission"]},
+        {"k":"05 · How I worked with AI","toc":"AI split","h":"I owned the problem, visual encoding, design governance, and audit gates; AI wrote the code."},
+        {"roles":{"tl":"AI agents","ml":"MY CONTRIBUTION","team":["App UI, server ledger, MapLibre route playback, and Swift native module (Claude Code)","Independent read-only external audit and reproduction scripts (Antigravity)","Figma token reconciliation and 2,090 automated tests (Claude Code · Codex)"],"mine":["Defining the '300 of 3,000 koruna' ledger problem and locking integer batch-cost rules","Specifying the Travel Skyline visual encoding and removing explanatory clutter from analytics","Approving Sky-layer design principles, component rules, and on-device/simulator QA","Designing the cross-model audit, triaging all 21 findings (10 + 3 re-check fixed, 11 deferred), and approving store submission"]}},
+        {"p":"I did not write the code myself. Instead, I controlled the financial rules, visual metaphors, privacy boundaries, and cross-model audit gates that turned rapid AI implementation into shippable software."},
+        {"k":"06 · Looking back","toc":"Looking back","h":"Clear visual encodings and independent verification made the real leap from v1.0 to v1.2.0."},
+        {"p":"Shipping v1.0 in 16 days proved speed, but evolving to v1.2.0 showed that <b>visual encodings that communicate without prose (Skyline, Whole Route)</b> and <b>independent verification across code, design, and privacy</b> are what make a product trustworthy. Once v1.2.0 clears review, I plan to run structured usability sessions with fellow exchange students."},
+        {"link":"View on the App Store","href":"https://apps.apple.com/kr/app/id6835462190"}
       ]
     },
     "intl-publication": {
